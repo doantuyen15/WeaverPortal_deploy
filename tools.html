@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- lang="en", not "vi", on purpose: src/i18n.js's language detector falls back to the <html> tag
+     and caches what it finds, and src/public/tools/publicLanguage.js reads a cached 'vi' as the
+     visitor's own choice. PublicToolApp sets <html lang> to the live i18n language once mounted. -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- tools.html — the shell of the public TOOL routes (/ielts/**/luyen, /ielts/**/lam-bai;
+       src/public/CONTRACT.md § 2): the signed-out vocab drill and exam runner. firebase.json and
+       the dev middleware (scripts/public/publicSite.js) serve it for those paths; its one script,
+       src/public/tools/entry-tools.jsx, mounts only what the tools need — not the member app.
+       Always noindex (Hosting also sends X-Robots-Tag: noindex). -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F97316" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Weaver English</title>
+  <meta name="robots" content="noindex" />
+  <!-- The CSP is index.html's, byte for byte (test/public-csp-parity.test.js); see the comment
+       there for why each origin is listed. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; frame-src 'self' http://localhost:9099 http://localhost:9281 https://*.weaver.edu.vn https://*.firebaseapp.com https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.gstatic.com http://*.gstatic.com https://www.googletagmanager.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.youtube.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://p.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net data:; img-src 'self' data: blob: https://* http://localhost:9190 http://localhost:9381 http://127.0.0.1:9190 http://127.0.0.1:9381 http://*.google.com http://*.gstatic.com https://*.googleusercontent.com https://ui-avatars.com https://grainy-gradients.vercel.app https://www.googletagmanager.com https://*.google.com https://*.gstatic.com; media-src 'self' blob: https://firebasestorage.googleapis.com https://*.googleapis.com;     connect-src 'self' http://localhost:5001 http://localhost:9099 http://localhost:8080 http://localhost:9000 http://localhost:5201 http://localhost:9281 http://localhost:8281 http://localhost:9190 http://localhost:9381 https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebaseio.com wss://*.firebasedatabase.app https://*.firebaseapp.com https://*.cloudfunctions.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.stats.g.doubleclick.net https://*.algolia.net https://*.algolianet.com https://*.algolia.io https://*.run.app wss://*.run.app https://o4511446009184256.ingest.us.sentry.io;">
+  <!-- Flashcard/vocab-drill audio lives on a public GCS bucket (see index.html). -->
+  <link rel="preconnect" href="https://storage.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- The app's font set: the tools ARE app components (VocabDrillPage, ExamModePage). -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Google+Sans+Flex:wght@1..1000&family=Inter:wght@400;500;600;700&family=Kapakana&family=Lexend:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=Roboto:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet">
+  <script type="module" crossorigin src="/assets/tools-GfwUvKnj.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DN_tiXUj.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-Cx2MhlgE.js">
+  <link rel="modulepreload" crossorigin href="/assets/firebase-auth-TkXgR79V.js">
+  <link rel="modulepreload" crossorigin href="/assets/firebase-q-A95QBJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/env-Cq9Ec5fZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/errorboundary-cuLkrt-r.js">
+  <link rel="modulepreload" crossorigin href="/assets/paths-DaArg6sE.js">
+  <link rel="modulepreload" crossorigin href="/assets/AppCrashFallback-reRLox8U.js">
+  <link rel="modulepreload" crossorigin href="/assets/PublicToolApp-BbcqQC0L.js">
+  <link rel="modulepreload" crossorigin href="/assets/ui-DYVD_XdM.js">
+  <link rel="stylesheet" crossorigin href="/assets/AppCrashFallback-Dzj4tChT.css">
+</head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>

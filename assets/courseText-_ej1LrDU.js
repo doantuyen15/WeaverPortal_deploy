@@ -1,0 +1,1 @@
+const c={"tu-vung":"chủ đề","de-thi-thu":"đề"},s=(t,e)=>typeof e=="number"&&e>0?`${e} ${c[t]||"bài viết"}`:null,n=t=>String(t??"").replace(/([\\`*_[\]<>])/g,"\\$1").replace(/^(\s*)(#|\d+[.)]|[-+]\s)/,"$1\\$2");export{s as c,n as m};

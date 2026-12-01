@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- public.html — the shell of the PRERENDERED public pages under /ielts
+       (src/public/CONTRACT.md § 2). The build fills it per page: the pub-head region below is
+       replaced by that page's head (src/public/head.js) and #root gets the server-rendered markup
+       plus the page's JSON data script. Served bare (no page), it stays noindex. No Google API
+       scripts, one font family. -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F97316" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- The CSP is index.html's, byte for byte (test/public-csp-parity.test.js); see the comment
+       there for why each origin is listed. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; frame-src 'self' http://localhost:9099 http://localhost:9281 https://*.weaver.edu.vn https://*.firebaseapp.com https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.gstatic.com http://*.gstatic.com https://www.googletagmanager.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.youtube.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://p.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net data:; img-src 'self' data: blob: https://* http://localhost:9190 http://localhost:9381 http://127.0.0.1:9190 http://127.0.0.1:9381 http://*.google.com http://*.gstatic.com https://*.googleusercontent.com https://ui-avatars.com https://grainy-gradients.vercel.app https://www.googletagmanager.com https://*.google.com https://*.gstatic.com; media-src 'self' blob: https://firebasestorage.googleapis.com https://*.googleapis.com;     connect-src 'self' http://localhost:5001 http://localhost:9099 http://localhost:8080 http://localhost:9000 http://localhost:5201 http://localhost:9281 http://localhost:8281 http://localhost:9190 http://localhost:9381 https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebaseio.com wss://*.firebasedatabase.app https://*.firebaseapp.com https://*.cloudfunctions.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.stats.g.doubleclick.net https://*.algolia.net https://*.algolianet.com https://*.algolia.io https://*.run.app wss://*.run.app https://o4511446009184256.ingest.us.sentry.io;">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Smoke test — trang công khai Weaver</title>
+    <meta name="description" content="Trang kiểm tra nội bộ của hệ thống trang công khai: prerender, hydrate, dữ liệu nhúng và phiên đăng nhập lười." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Weaver English" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:url" content="https://weaver.edu.vn/ielts/_smoke" />
+    <meta property="og:title" content="Smoke test — trang công khai Weaver" />
+    <meta property="og:description" content="Trang kiểm tra nội bộ của hệ thống trang công khai: prerender, hydrate, dữ liệu nhúng và phiên đăng nhập lười." />
+    <meta property="og:image" content="https://weaver.edu.vn/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Smoke test: trang công khai" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Smoke test — trang công khai Weaver" />
+    <meta name="twitter:description" content="Trang kiểm tra nội bộ của hệ thống trang công khai: prerender, hydrate, dữ liệu nhúng và phiên đăng nhập lười." />
+    <meta name="twitter:image" content="https://weaver.edu.vn/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://weaver.edu.vn/#website","name":"Weaver English","alternateName":["Weaver","Weaver Portal"],"url":"https://weaver.edu.vn/","inLanguage":"vi"},{"@type":"Organization","@id":"https://weaver.edu.vn/#organization","name":"Weaver English","url":"https://weaver.edu.vn/","logo":"https://weaver.edu.vn/icon-512.png"},{"@type":"BreadcrumbList","@id":"https://weaver.edu.vn/ielts/_smoke#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"IELTS","item":"https://weaver.edu.vn/ielts"},{"@type":"ListItem","position":2,"name":"Smoke test: trang công khai","item":"https://weaver.edu.vn/ielts/_smoke"}]},{"@type":"WebPage","@id":"https://weaver.edu.vn/ielts/_smoke#main","url":"https://weaver.edu.vn/ielts/_smoke","name":"Smoke test: trang công khai","description":"Trang kiểm tra nội bộ của hệ thống trang công khai: prerender, hydrate, dữ liệu nhúng và phiên đăng nhập lười.","inLanguage":"vi","isPartOf":{"@id":"https://weaver.edu.vn/#website"},"breadcrumb":{"@id":"https://weaver.edu.vn/ielts/_smoke#breadcrumb"}}]}</script>
+    <link rel="modulepreload" crossorigin href="/assets/SmokePage-CHR-nC66.js">
+    <link rel="modulepreload" crossorigin href="/assets/hydrated-BoFN1jir.js">
+    <link rel="modulepreload" crossorigin href="/assets/Button-BQpB9UOB.js">
+    <link rel="modulepreload" crossorigin href="/assets/index-zfNuPQzT.js">
+  <script type="module" crossorigin src="/assets/public-B1t4wQBf.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DN_tiXUj.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-Cx2MhlgE.js">
+  <link rel="stylesheet" crossorigin href="/assets/public-z2tgU83R.css">
+</head>
+
+<body>
+  <div id="root"><main class="mx-auto max-w-2xl px-6 py-16 text-ink" data-smoke="root"><p class="text-sm font-bold uppercase tracking-wide text-ink-soft">noindex · infra</p><h1 class="mt-2 text-3xl font-extrabold">Smoke test: trang công khai</h1><p class="mt-4 text-ink-soft">Trang kiểm tra nội bộ của hệ thống trang công khai: prerender, hydrate, dữ liệu nhúng và phiên đăng nhập lười.</p><dl class="mt-8 grid grid-cols-2 gap-2 text-sm"><dt class="text-ink-soft">hydrated</dt><dd data-smoke="hydrated" data-hydrated="false">false</dd><dt class="text-ink-soft">session</dt><dd data-smoke="session" data-session="unknown" class="min-w-24">unknown</dd><dt class="text-ink-soft">probe</dt><dd><code data-smoke="probe">&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt; &lt;!--     &amp; &quot;quoted&quot; &#x27;single&#x27; — tiếng Việt có dấu</code></dd></dl><!--$--><ul data-smoke="deferred" class="list-disc pl-6"><li>prerender</li><li>hydrate</li><li>pub-data</li><li>session</li></ul><!--/$--><div class="mt-8"><button type="button" class="inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-150 motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap bg-pub-black text-white hover:bg-ink h-[max(3rem,48px)] text-pub-ui px-6" data-smoke="counter"><span>clicks: <!-- -->0</span></button></div></main></div>
+  <script type="application/json" id="pub-data">{"kind":"smoke","page":{"path":"/ielts/_smoke","kind":"smoke","title":"Smoke test — trang công khai Weaver","description":"Trang kiểm tra nội bộ của hệ thống trang công khai: prerender, hydrate, dữ liệu nhúng và phiên đăng nhập lười.","h1":"Smoke test: trang công khai","section":null,"image":null,"noindex":true,"schema":"WebPage","crumbs":[{"name":"IELTS","path":"/ielts"},{"name":"Smoke test: trang công khai","path":"/ielts/_smoke"}]},"data":{"probe":"\u003c/script\u003e\u003cscript\u003ealert(1)\u003c/script\u003e \u003c!-- \u2028 \u2029 \u0026 \"quoted\" 'single' — tiếng Việt có dấu","items":["prerender","hydrate","pub-data","session"]}}</script>
+</body>
+
+</html>

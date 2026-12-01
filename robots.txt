@@ -1,6 +1,8 @@
-# Indexable pages are src/seo/publicPages.js; everything else carries a runtime noindex.
+# Indexable pages: /welcome and /booking (src/seo/publicPages.js) and the prerendered /ielts pages
+# (src/public/registry.js, with a static robots meta). The /ielts tool routes and /ielts-data/** carry
+# an X-Robots-Tag: noindex header (firebase.json); the app's other routes a runtime noindex.
 # Nothing is Disallowed: a blocked URL cannot be crawled, so Google would never see its noindex.
 User-agent: *
 Allow: /
 
-Sitemap: https://portal.weaver.edu.vn/sitemap.xml
+Sitemap: https://weaver.edu.vn/sitemap.xml
