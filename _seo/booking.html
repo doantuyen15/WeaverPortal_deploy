@@ -44,6 +44,10 @@
                                      meta CSP ships in the built dist/index.html, so it
                                      governs prod on GitHub Pages too). Kept exact, not a
                                      wildcard.
+      - script-src browser.sentry-cdn.com
+                                   → the lazy-loaded replay recorder (lib/sentry.js); without it
+                                     the feedback buffer and newcomer replays never start
+                                     (blocked until 2026-12-02).
 
     Dictation YouTube player (per src/features/dictation + dictationReview):
       - script-src  www.youtube.com → core/youtubeIframeLoader.js injects
@@ -76,7 +80,7 @@
       here — this meta CSP is what gh-pages serves to real students.
   -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; frame-src 'self' http://localhost:9099 http://localhost:9281 https://*.weaver.edu.vn https://*.firebaseapp.com https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.gstatic.com http://*.gstatic.com https://www.googletagmanager.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.youtube.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://p.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net data:; img-src 'self' data: blob: https://* http://localhost:9190 http://localhost:9381 http://127.0.0.1:9190 http://127.0.0.1:9381 http://*.google.com http://*.gstatic.com https://*.googleusercontent.com https://ui-avatars.com https://grainy-gradients.vercel.app https://www.googletagmanager.com https://*.google.com https://*.gstatic.com; media-src 'self' blob: https://firebasestorage.googleapis.com https://*.googleapis.com;     connect-src 'self' http://localhost:5001 http://localhost:9099 http://localhost:8080 http://localhost:9000 http://localhost:5201 http://localhost:9281 http://localhost:8281 http://localhost:9190 http://localhost:9381 https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebaseio.com wss://*.firebasedatabase.app https://*.firebaseapp.com https://*.cloudfunctions.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.stats.g.doubleclick.net https://*.algolia.net https://*.algolianet.com https://*.algolia.io https://*.run.app wss://*.run.app https://o4511446009184256.ingest.us.sentry.io;">
+    content="default-src 'self'; frame-src 'self' http://localhost:9099 http://localhost:9281 https://*.weaver.edu.vn https://*.firebaseapp.com https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://www.gstatic.com http://*.gstatic.com https://www.googletagmanager.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.youtube.com https://browser.sentry-cdn.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://p.typekit.net; font-src 'self' https://fonts.gstatic.com https://use.typekit.net https://p.typekit.net data:; img-src 'self' data: blob: https://* http://localhost:9190 http://localhost:9381 http://127.0.0.1:9190 http://127.0.0.1:9381 http://*.google.com http://*.gstatic.com https://*.googleusercontent.com https://ui-avatars.com https://grainy-gradients.vercel.app https://www.googletagmanager.com https://*.google.com https://*.gstatic.com; media-src 'self' blob: https://firebasestorage.googleapis.com https://*.googleapis.com;     connect-src 'self' http://localhost:5001 http://localhost:9099 http://localhost:8080 http://localhost:9000 http://localhost:5201 http://localhost:9281 http://localhost:8281 http://localhost:9190 http://localhost:9381 https://*.google.com https://*.googleapis.com http://*.google.com http://*.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebaseio.com wss://*.firebasedatabase.app https://*.firebaseapp.com https://*.cloudfunctions.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.stats.g.doubleclick.net https://*.algolia.net https://*.algolianet.com https://*.algolia.io https://*.run.app wss://*.run.app https://o4511446009184256.ingest.us.sentry.io;">
   <!-- Flashcard/vocab-drill audio lives on a public GCS bucket and is fetched by an
        <audio> element on first tap. Warming DNS + TLS here removes the cold-connect
        half of that latency on mobile, where it dominates. NO `crossorigin`: media
@@ -103,33 +107,32 @@
     ]
   }
   </script>
-  <script type="module" crossorigin src="/assets/main-srrBMl5v.js"></script>
+  <script type="module" crossorigin src="/assets/main-Bz-Djiyj.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-DN_tiXUj.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-Cx2MhlgE.js">
   <link rel="modulepreload" crossorigin href="/assets/firebase-auth-TkXgR79V.js">
   <link rel="modulepreload" crossorigin href="/assets/firebase-q-A95QBJ.js">
   <link rel="modulepreload" crossorigin href="/assets/env-Cq9Ec5fZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/errorboundary-cuLkrt-r.js">
+  <link rel="modulepreload" crossorigin href="/assets/errorboundary-DpSJmqse.js">
   <link rel="modulepreload" crossorigin href="/assets/paths-DaArg6sE.js">
-  <link rel="modulepreload" crossorigin href="/assets/AppCrashFallback-B6QepdQZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/time-yoBjPgJP.js">
-  <link rel="modulepreload" crossorigin href="/assets/lazyLoadIntegration-CtJSegRZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/AppCrashFallback-CnLZTMDD.js">
   <link rel="modulepreload" crossorigin href="/assets/index-2ef0c_Ml.js">
   <link rel="modulepreload" crossorigin href="/assets/markdownPlugins-DvYdkk30.js">
   <link rel="modulepreload" crossorigin href="/assets/ui-DYVD_XdM.js">
   <link rel="modulepreload" crossorigin href="/assets/zIndex-NY4CKQTo.js">
-  <link rel="modulepreload" crossorigin href="/assets/ConfirmModal-h6ajpulB.js">
+  <link rel="modulepreload" crossorigin href="/assets/ConfirmModal-D0FSZySN.js">
+  <link rel="modulepreload" crossorigin href="/assets/time-B_rcqhkb.js">
   <link rel="modulepreload" crossorigin href="/assets/gradingCore-CoZd0ZZI.js">
-  <link rel="modulepreload" crossorigin href="/assets/debriefTourHold-BsfOe3vd.js">
+  <link rel="modulepreload" crossorigin href="/assets/debriefTourHold-CvpjuTO3.js">
   <link rel="modulepreload" crossorigin href="/assets/audioKey-CKbwCxkh.js">
-  <link rel="modulepreload" crossorigin href="/assets/useScenarioAttempts-DSohQEY5.js">
-  <link rel="modulepreload" crossorigin href="/assets/TagCoverage-B9zVa5YS.js">
+  <link rel="modulepreload" crossorigin href="/assets/useScenarioAttempts-eY0IdRGW.js">
+  <link rel="modulepreload" crossorigin href="/assets/TagCoverage-B9upp8lD.js">
   <link rel="modulepreload" crossorigin href="/assets/speakFallback-D-GexeC2.js">
   <link rel="modulepreload" crossorigin href="/assets/relicVisuals-DeEQMf_W.js">
   <link rel="modulepreload" crossorigin href="/assets/FlipCard-CxCeON0P.js">
   <link rel="modulepreload" crossorigin href="/assets/charts-C6SPEORi.js">
-  <link rel="modulepreload" crossorigin href="/assets/membershipApi-BBPr5NEX.js">
-  <link rel="stylesheet" crossorigin href="/assets/AppCrashFallback-DjuYPYLq.css">
+  <link rel="modulepreload" crossorigin href="/assets/membershipApi-d1TZPcNb.js">
+  <link rel="stylesheet" crossorigin href="/assets/AppCrashFallback-D64pG1QK.css">
   <link rel="stylesheet" crossorigin href="/assets/main-BulWJABT.css">
   <link rel="canonical" href="https://weaver.edu.vn/booking" />
 </head>
