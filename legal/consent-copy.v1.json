@@ -1,0 +1,149 @@
+{
+  "_about": "Consent wording the Weaver apps show (privacy notice + terms version 2026-12-06). Keys are a stable contract: the consent UI imports them; change wording by bumping `version` (and the notice's version) and recording each consent against the version shown. On a bump, move the old id into `previousVersions`: the functions accept it from a tab still on the old bundle during the deploy window (the gate re-prompts once the new bundle loads); empty it at the next bump. `{minorAge}` = minorAgeThreshold, `{childAssentAge}` = childAssentAge, `{studentName}` = filled by the UI. test/legal-consent-copy.test.js pins the shape.",
+  "version": "2026-12-06",
+  "status": "final",
+  "previousVersions": [],
+  "minorAgeThreshold": 16,
+  "childAssentAge": 7,
+  "purposeOrder": ["core", "crossBorder", "aiProcessing", "voiceRecording", "analytics", "marketing"],
+  "required": {
+    "core": true,
+    "crossBorder": true,
+    "aiProcessing": false,
+    "voiceRecording": false,
+    "analytics": false,
+    "marketing": false
+  },
+  "documents": {
+    "privacy": { "path": "/privacy.html", "version": "2026-12-06" },
+    "terms": { "path": "/terms.html", "version": "2026-12-06" }
+  },
+  "locale": {
+    "vi": {
+      "privacySummary": "Weaver English dùng thông tin tài khoản, liên hệ, bài làm, bản ghi âm phần Nói và kết quả học tập của bạn để dạy, chấm bài và theo dõi tiến bộ. Dữ liệu được lưu trên Google Cloud tại Singapore và Hoa Kỳ, và một số nhà cung cấp xử lý ở Hoa Kỳ (Deepgram cho chuyển giọng nói thành văn bản) hoặc ở Hoa Kỳ và các quốc gia khác (Anthropic cho AI). Chúng tôi không bán dữ liệu của bạn. Bạn có thể xem, tải về, sửa, xoá dữ liệu và rút lại từng sự đồng ý bất cứ lúc nào trong trang Hồ sơ hoặc qua email admin@weaver.edu.vn.",
+      "purposes": {
+        "core": {
+          "title": "Cung cấp dịch vụ",
+          "checkbox": "Tôi đã đọc và đồng ý với Điều khoản sử dụng và Chính sách bảo vệ dữ liệu cá nhân của Weaver English, và đồng ý để Weaver xử lý thông tin tài khoản, liên hệ, lớp học, bài làm và kết quả học tập của tôi để cung cấp dịch vụ học tập.",
+          "detail": "Gồm: tạo tài khoản, xếp lớp, lịch học, bài tập, bài thi, giáo viên chấm và nhận xét, báo cáo tiến bộ, thông báo về việc học, thanh toán, bảo mật và chống gian lận. Bắt buộc để dùng Weaver."
+        },
+        "crossBorder": {
+          "title": "Chuyển dữ liệu ra nước ngoài",
+          "checkbox": "Tôi đồng ý để dữ liệu cá nhân của tôi được lưu trữ và xử lý ngoài Việt Nam: trên Google Cloud tại Singapore và Hoa Kỳ, và bởi các nhà cung cấp nêu trong Chính sách bảo vệ dữ liệu cá nhân (chủ yếu tại Hoa Kỳ).",
+          "detail": "Weaver không có máy chủ đặt tại Việt Nam, nên không thể tạo tài khoản nếu bạn không đồng ý. Mỗi nhà cung cấp chỉ nhận dữ liệu cần cho việc của họ."
+        },
+        "aiProcessing": {
+          "title": "Chấm và nhận xét bằng AI",
+          "checkbox": "Tôi đồng ý để Weaver dùng trí tuệ nhân tạo (Claude của Anthropic, xử lý tại Hoa Kỳ và các quốc gia khác nơi Anthropic xử lý) chấm và nhận xét bài viết, bài nói dưới dạng văn bản, câu trả lời, ảnh tôi đính kèm bài làm và tin nhắn tôi gửi cho trợ lý học tập Faye, và gợi ý nội dung cho thẻ từ vựng từ chữ tôi nhập. Họ tên, email và số điện thoại của tôi không được gửi kèm; thông tin tôi tự viết vào bài, hoặc chữ nhìn thấy trong ảnh (ví dụ tên viết trên trang giấy), được gửi nguyên như vậy.",
+          "detail": "Điểm do AI hỗ trợ là ước tính để luyện tập; bạn có thể nhờ giáo viên chấm lại. Không đồng ý: bạn vẫn học và làm bài được, nhưng bài viết, bài nói không được AI chấm và nhận xét, và Faye không hoạt động. Học viên tại trung tâm vẫn được giáo viên chấm bài theo lớp."
+        },
+        "voiceRecording": {
+          "title": "Ghi âm giọng nói",
+          "checkbox": "Tôi đồng ý để Weaver ghi âm giọng nói của tôi khi tôi luyện và thi phần Nói, chuyển bản ghi thành văn bản (Deepgram, Hoa Kỳ) và chấm phát âm (Microsoft Azure, Singapore).",
+          "detail": "Chỉ ghi trong lúc bạn trả lời bài Nói: bạn bấm ghi âm, hoặc trong bài thi Nói máy tự bắt đầu ghi sau thời gian chuẩn bị và báo trước trên màn hình. Bản ghi gốc được xoá sau 90 ngày; bản nghe lại bài thi và kết quả chấm phát âm được giữ 12 tháng. Giọng nói không được dùng để nhận dạng bạn. Không đồng ý: bạn không dùng được bài luyện và bài thi Nói có ghi âm."
+        },
+        "analytics": {
+          "title": "Thống kê truy cập",
+          "checkbox": "Cho phép Weaver dùng Google Analytics (Hoa Kỳ) để đo lượt truy cập và cách các trang được dùng, nhằm cải thiện ứng dụng. Google Analytics đặt cookie thống kê trên trình duyệt của tôi.",
+          "detail": "Không bắt buộc. Không đồng ý thì Google Analytics không được tải. Bạn có thể đổi lựa chọn bất cứ lúc nào."
+        },
+        "marketing": {
+          "title": "Nhận tin từ Weaver",
+          "checkbox": "Tôi muốn nhận tin về khoá học, ưu đãi và sự kiện của Weaver qua email hoặc Zalo.",
+          "detail": "Không bắt buộc. Bạn có thể huỷ nhận tin bất cứ lúc nào bằng đường dẫn trong mỗi tin hoặc trong trang Hồ sơ."
+        }
+      },
+      "guardian": {
+        "title": "Xác nhận của cha mẹ hoặc người giám hộ",
+        "intro": "Học viên dưới {minorAge} tuổi cần cha mẹ hoặc người giám hộ hợp pháp đọc Chính sách bảo vệ dữ liệu cá nhân, Điều khoản sử dụng và chọn các mục đồng ý thay cho học viên.",
+        "statement": "Tôi là cha, mẹ hoặc người giám hộ hợp pháp của học viên {studentName}. Tôi đã đọc Chính sách bảo vệ dữ liệu cá nhân và Điều khoản sử dụng của Weaver English, và đồng ý cho Weaver xử lý dữ liệu cá nhân của con tôi cho các mục đích tôi đã chọn ở trên. Tôi có thể thay mặt con xem, sửa, xoá dữ liệu hoặc rút lại sự đồng ý bất cứ lúc nào.",
+        "childAssent": "Con tôi (từ đủ {childAssentAge} tuổi) đã được giải thích và cũng đồng ý.",
+        "fields": {
+          "guardianName": "Họ tên cha mẹ hoặc người giám hộ",
+          "relationship": "Quan hệ với học viên",
+          "contact": "Số điện thoại hoặc email để Weaver xác nhận"
+        },
+        "verifyNote": "Weaver có thể liên hệ số điện thoại hoặc email này để xác nhận sự đồng ý."
+      },
+      "minorsNotice": "Nếu bạn dưới {minorAge} tuổi, cha mẹ hoặc người giám hộ của bạn cần đọc và đồng ý thay bạn trước khi bạn dùng Weaver. Hãy nhờ cha mẹ cùng hoàn tất bước này.",
+      "groups": {
+        "required": {
+          "checkbox": "Tôi từ {minorAge} tuổi trở lên, đã đọc và đồng ý với Điều khoản sử dụng và Chính sách bảo vệ dữ liệu cá nhân, gồm các mục dưới đây.",
+          "checkboxGuardian": "Tôi là cha, mẹ hoặc người giám hộ, đã đọc và đồng ý thay cho học viên với Điều khoản sử dụng và Chính sách bảo vệ dữ liệu cá nhân, gồm các mục dưới đây."
+        },
+        "optional": {
+          "checkbox": "Tôi đồng ý các mục dưới đây (không bắt buộc, tắt được bất cứ lúc nào trong trang Hồ sơ)."
+        }
+      },
+      "voiceNotice": "Weaver sẽ ghi âm câu trả lời của bạn để chấm phần Nói. Bản ghi được chuyển thành văn bản (Deepgram, Hoa Kỳ) và chấm phát âm (Microsoft Azure, Singapore); bản ghi gốc được xoá sau 90 ngày. Hãy ghi âm ở nơi không có người khác đang nói.",
+      "links": {
+        "privacy": { "label": "Chính sách bảo vệ dữ liệu cá nhân", "href": "https://weaver.edu.vn/privacy.html" },
+        "terms": { "label": "Điều khoản sử dụng", "href": "https://weaver.edu.vn/terms.html" },
+        "contact": { "label": "admin@weaver.edu.vn", "href": "mailto:admin@weaver.edu.vn" }
+      }
+    },
+    "en": {
+      "privacySummary": "Weaver English uses your account and contact details, your work, Speaking recordings and learning results to teach, grade and track your progress. Data is stored on Google Cloud in Singapore and the USA, and processed by some providers in the USA (Deepgram for speech-to-text) or in the USA and other countries (Anthropic for AI). We do not sell your data. You can view, download, correct and delete your data and withdraw each consent at any time on the Profile page or by email to admin@weaver.edu.vn.",
+      "purposes": {
+        "core": {
+          "title": "Providing the service",
+          "checkbox": "I have read and accept Weaver English’s Terms of Service and Personal Data Protection Notice, and I agree that Weaver processes my account and contact details, classes, work and learning results to provide the learning service.",
+          "detail": "Covers: account, class placement, schedule, homework, tests, teacher grading and comments, progress reports, study notifications, payments, security and anti-cheating. Required to use Weaver."
+        },
+        "crossBorder": {
+          "title": "Transfer abroad",
+          "checkbox": "I agree that my personal data is stored and processed outside Vietnam: on Google Cloud in Singapore and the USA, and by the providers listed in the Personal Data Protection Notice (mostly in the USA).",
+          "detail": "Weaver has no servers in Vietnam, so an account cannot be created without this consent. Each provider receives only the data its task needs."
+        },
+        "aiProcessing": {
+          "title": "AI grading and feedback",
+          "checkbox": "I agree that Weaver uses artificial intelligence (Anthropic’s Claude, processed in the USA and other countries where Anthropic processes data) to grade and comment on my essays, my Speaking answers as text, my answers, images I attach to my work and the messages I send to the Faye study assistant, and to suggest content for flashcards from the text I type. My name, email and phone number are not sent with them; anything I write into my work, or text visible in an image (such as a name written on the page), is sent as is.",
+          "detail": "AI-assisted scores are practice estimates; you can ask a teacher to re-grade. If you decline: you can still study and take tests, but essays and Speaking answers are not graded or commented on by AI, and Faye is off. Centre students are still graded by their class teacher."
+        },
+        "voiceRecording": {
+          "title": "Voice recording",
+          "checkbox": "I agree that Weaver records my voice when I practise or sit Speaking tasks, transcribes the recording (Deepgram, USA) and scores my pronunciation (Microsoft Azure, Singapore).",
+          "detail": "Recording happens only while you answer a Speaking task: when you press record, or, in a Speaking test, automatically after the preparation time, announced on screen. Original recordings are deleted after 90 days; test playback audio and pronunciation results are kept for 12 months. Your voice is never used to identify you. If you decline: recorded Speaking practice and tests are unavailable."
+        },
+        "analytics": {
+          "title": "Visit statistics",
+          "checkbox": "Allow Weaver to use Google Analytics (USA) to measure visits and how pages are used, to improve the app. Google Analytics sets analytics cookies in my browser.",
+          "detail": "Optional. Without it, Google Analytics is not loaded. You can change this at any time."
+        },
+        "marketing": {
+          "title": "News from Weaver",
+          "checkbox": "I would like to receive news about Weaver courses, offers and events by email or Zalo.",
+          "detail": "Optional. Unsubscribe at any time with the link in each message or on the Profile page."
+        }
+      },
+      "guardian": {
+        "title": "Parent or guardian confirmation",
+        "intro": "For a student under {minorAge}, a parent or legal guardian reads the Personal Data Protection Notice and the Terms of Service and chooses the consents on the student’s behalf.",
+        "statement": "I am the parent or legal guardian of the student {studentName}. I have read Weaver English’s Personal Data Protection Notice and Terms of Service, and I agree that Weaver processes my child’s personal data for the purposes I chose above. I can view, correct or delete the data, or withdraw consent, on my child’s behalf at any time.",
+        "childAssent": "My child (aged {childAssentAge} or over) has had this explained and also agrees.",
+        "fields": {
+          "guardianName": "Parent or guardian’s full name",
+          "relationship": "Relationship to the student",
+          "contact": "Phone or email Weaver can use to confirm"
+        },
+        "verifyNote": "Weaver may contact this phone number or email to confirm the consent."
+      },
+      "minorsNotice": "If you are under {minorAge}, your parent or guardian needs to read and agree on your behalf before you use Weaver. Please ask them to complete this step with you.",
+      "groups": {
+        "required": {
+          "checkbox": "I am {minorAge} or over, and I have read and accept the Terms of Service and Personal Data Protection Notice, including the items below.",
+          "checkboxGuardian": "I am the student’s parent or guardian, and on the student’s behalf I have read and accept the Terms of Service and Personal Data Protection Notice, including the items below."
+        },
+        "optional": {
+          "checkbox": "I agree to the items below (optional; turn any off at any time on the Profile page)."
+        }
+      },
+      "voiceNotice": "Weaver will record your answer to grade your Speaking. The recording is transcribed (Deepgram, USA) and scored for pronunciation (Microsoft Azure, Singapore); the original recording is deleted after 90 days. Please record where no one else is talking.",
+      "links": {
+        "privacy": { "label": "Personal Data Protection Notice", "href": "https://weaver.edu.vn/privacy.html" },
+        "terms": { "label": "Terms of Service", "href": "https://weaver.edu.vn/terms.html" },
+        "contact": { "label": "admin@weaver.edu.vn", "href": "mailto:admin@weaver.edu.vn" }
+      }
+    }
+  }
+}

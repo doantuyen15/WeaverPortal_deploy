@@ -1,13 +1,49 @@
 <!doctype html>
+<!--
+  Chính sách bảo vệ dữ liệu cá nhân / Personal Data Protection Notice — version 2026-12-06, in force from
+  08/12/2026. The consent wording the apps show lives in /legal/consent-copy.v1.json (same version id).
+  Changing the wording means a new version id: TheWeaverWiki/features/public_site.md § Legal pages.
+
+  Legal basis this notice is written against (cited here only, never in the user-facing text):
+  - Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (passed 26/6/2025, in force 01/01/2026):
+      Đ.2 definitions (basic vs sensitive data); Đ.3 principles (purpose limitation, retention);
+      Đ.4 data-subject rights (be informed; consent/withdraw; view/correct; request copy, deletion,
+      restriction, objection; complain/sue/claim damages; ask for protective measures) and the 4 duties
+      (Đ.9 makes informed consent depend on knowing both — § 9 lists them);
+      Đ.9 consent (informed of data types + purposes + controller + rights; clear, printable/verifiable;
+      per purpose; not conditional on unrelated purposes; silence is not consent);
+      Đ.10 withdrawal + restriction (written/electronic; not retroactive); Đ.11 collection needs prior consent;
+      Đ.13 correction; Đ.14 deletion/destruction/de-identification; Đ.15 providing data to the subject;
+      Đ.17 transfer to third parties; Đ.19 processing without consent (incl. performing an agreement);
+      Đ.20 cross-border transfer (storage abroad, foreign recipients, foreign platforms) + Đ.22 dossier;
+      Đ.23 breach notification; Đ.24 children (legal representative exercises rights; publishing a child's
+      private information from age 7 needs the child's AND the representative's consent; stop on withdrawal);
+      Đ.28 advertising (consent + opt-out); Đ.30 AI / big data / cloud (necessity, risk classification,
+      access control); Đ.31 biometric data (security, notify on harm); Đ.33 khoản 2 + Đ.38 (data protection
+      staff; small-business 5-year exemption does NOT apply to processing sensitive data);
+      Đ.37 controller duties; Đ.39 transition (consents under Decree 13/2023 stay valid).
+  - Nghị định 356/2025/NĐ-CP (replaces Decree 13/2023, in force 01/01/2026):
+      Đ.5 deadlines for data-subject requests (ack within 2 working days; view/correct/copy 10 days,
+      15 with a processor; withdraw/restrict/object 15 days, 20 with a processor; delete 20 days, 30 with a
+      processor; one extension each) — figures from the EY and Viet An summaries, check against the gazette;
+      expanded sensitive-data list (online behaviour tracking, bank account and transaction history,
+      credentials, health); consent must be verifiable, stored, never defaulted; Form 08 breach report within
+      72 h; Đ.18 + Forms 09/10 cross-border and processing impact dossiers to A05 (Bộ Công an).
+  - Luật Trẻ em 2016 (a child is under 16) — the guardian threshold below is 16 (owner, 2026-12-08).
+  - Luật Kế toán 2015 (accounting records kept 10 years) — the financial retention row.
+  Facts come from the PDP recon of 2026-12-06 and the retention schedule chosen the same day, stated in
+  the TARGET state after the PDP remediation; the promises that depend on that work are listed in
+  TheWeaverWiki/todo.md ("Publish the privacy notice", step 4) and must ship before publication.
+-->
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chính sách quyền riêng tư · Privacy Policy — Weaver English</title>
+  <title>Chính sách bảo vệ dữ liệu cá nhân · Personal Data Protection Notice — Weaver English</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <meta name="theme-color" content="#F97316" />
   <style>
-    :root { --brand: #F97316; --ink: #1F2937; --soft: #4B5563; --hair: #E5E7EB; }
+    :root { --brand: #F97316; --ink: #1F2937; --soft: #4B5563; --hair: #E5E7EB; --fill: #F9FAFB; }
     * { box-sizing: border-box; }
     body { margin: 0; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: #fff; }
     header { border-bottom: 1px solid var(--hair); }
@@ -19,10 +55,17 @@
     nav.lang a { color: var(--brand); }
     h1 { font-size: 28px; line-height: 1.25; margin: 24px 0 4px; }
     h2 { font-size: 19px; margin: 32px 0 8px; }
+    h3 { font-size: 16px; margin: 20px 0 6px; }
     p, li { color: var(--ink); }
     .meta { color: var(--soft); font-size: 14px; margin: 0 0 16px; }
-    ul { padding-left: 22px; }
+    .summary { background: var(--fill); border: 1px solid var(--hair); border-radius: 8px; padding: 4px 16px; }
+    ul, ol { padding-left: 22px; }
     a { color: var(--brand); }
+    .toc { font-size: 15px; }
+    .table { overflow-x: auto; margin: 8px 0 16px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; }
+    th, td { border: 1px solid var(--hair); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--fill); font-weight: 600; }
     section + section { border-top: 1px solid var(--hair); margin-top: 48px; padding-top: 8px; }
     footer { color: var(--soft); font-size: 14px; padding: 40px 0; }
   </style>
@@ -34,113 +77,542 @@
   </div></header>
 
   <main class="wrap">
-    <nav class="lang"><a href="#vi">Tiếng Việt</a> · <a href="#en">English</a></nav>
+    <nav class="lang"><a href="#vi">Tiếng Việt</a> · <a href="#en">English</a> · <a href="/terms.html">Điều khoản sử dụng / Terms of Service</a></nav>
 
+    <!-- ===================================================================== TIẾNG VIỆT -->
     <section id="vi" lang="vi">
-      <h1>Chính sách quyền riêng tư</h1>
-      <p class="meta">Cập nhật lần cuối: 26/11/2026</p>
-      <p>Weaver English (“Weaver”, “chúng tôi”) vận hành cổng học tập <strong>weaver.edu.vn</strong> và nền tảng thi thử <strong>test.weaver.edu.vn</strong>. Chính sách này giải thích chúng tôi thu thập dữ liệu gì, dùng để làm gì và bạn có những quyền gì.</p>
+      <h1>Chính sách bảo vệ dữ liệu cá nhân</h1>
+      <p class="meta">Phiên bản 2026-12-06 · Có hiệu lực từ: 08/12/2026 · Thay thế “Chính sách quyền riêng tư” ngày 26/11/2026</p>
 
-      <h2>1. Dữ liệu chúng tôi thu thập</h2>
+      <div class="summary">
+        <p><strong>Tóm tắt</strong></p>
+        <ul>
+          <li>Chúng tôi dùng dữ liệu của bạn để dạy, chấm bài, theo dõi tiến bộ, xếp lớp, thu học phí và giữ an toàn cho dịch vụ. Chúng tôi <strong>không bán</strong> dữ liệu và không dùng dữ liệu của bạn để quảng cáo cho bên khác.</li>
+          <li>Bài viết, bài nói (dạng văn bản) và câu hỏi bạn gửi cho trợ lý học tập được <strong>trí tuệ nhân tạo hỗ trợ chấm và nhận xét</strong> khi bạn đồng ý. Giáo viên có thể xem lại kết quả.</li>
+          <li>Bản ghi âm phần Nói được chuyển thành văn bản và chấm phát âm; <strong>bản ghi gốc bị xoá sau 90 ngày</strong>.</li>
+          <li>Dữ liệu được lưu trên Google Cloud tại <strong>Singapore</strong> và Hoa Kỳ; một số nhà cung cấp xử lý dữ liệu tại Hoa Kỳ. Mục 7 nêu đầy đủ.</li>
+          <li>Bạn có thể xem, tải về, sửa, xoá dữ liệu và rút lại sự đồng ý bất cứ lúc nào, ngay trong cổng học tập hoặc qua email <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a>.</li>
+          <li>Học viên dưới 16 tuổi cần cha mẹ hoặc người giám hộ đồng ý.</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="Mục lục">
+        <p><strong>Mục lục</strong></p>
+        <ol>
+          <li><a href="#vi-1">Chúng tôi là ai</a></li>
+          <li><a href="#vi-2">Phạm vi áp dụng</a></li>
+          <li><a href="#vi-3">Dữ liệu chúng tôi xử lý</a></li>
+          <li><a href="#vi-4">Mục đích và căn cứ xử lý</a></li>
+          <li><a href="#vi-5">Trí tuệ nhân tạo và chấm điểm tự động</a></li>
+          <li><a href="#vi-6">Ai được xem và nhận dữ liệu của bạn</a></li>
+          <li><a href="#vi-7">Chuyển dữ liệu ra nước ngoài</a></li>
+          <li><a href="#vi-8">Thời gian lưu trữ</a></li>
+          <li><a href="#vi-9">Quyền của bạn và cách thực hiện</a></li>
+          <li><a href="#vi-10">Trẻ em và người chưa thành niên</a></li>
+          <li><a href="#vi-11">Biện pháp bảo vệ dữ liệu</a></li>
+          <li><a href="#vi-12">Cookie và lưu trữ trên trình duyệt</a></li>
+          <li><a href="#vi-13">Khi xảy ra sự cố dữ liệu</a></li>
+          <li><a href="#vi-14">Thay đổi chính sách và lịch sử phiên bản</a></li>
+          <li><a href="#vi-15">Liên hệ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="vi-1">1. Chúng tôi là ai</h2>
+      <p>Weaver English (“Weaver”, “chúng tôi”) là thương hiệu của <strong>CÔNG TY TNHH WEAVER ENGLISH</strong>, mã số thuế <strong>0317563812</strong>, trụ sở tại <strong>157/30 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam</strong>. Chúng tôi vận hành trung tâm luyện thi IELTS tại 157/30 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, cùng các dịch vụ trực tuyến:</p>
       <ul>
-        <li><strong>Thông tin tài khoản:</strong> khi bạn đăng nhập bằng Google, chúng tôi nhận họ tên, địa chỉ email và ảnh đại diện. Chúng tôi không nhận mật khẩu Google của bạn.</li>
-        <li><strong>Thông tin liên hệ và học tập</strong> bạn hoặc trung tâm cung cấp: số điện thoại, lớp học, lịch học, mục tiêu điểm.</li>
-        <li><strong>Dữ liệu học tập:</strong> bài làm, câu trả lời, bài viết, bản ghi âm phần thi Nói, điểm số, tiến độ, thẻ từ vựng và lịch sử luyện tập.</li>
-        <li><strong>Thanh toán:</strong> thông tin đơn hàng gói thành viên (gói, số tiền, trạng thái). Việc chuyển khoản do ngân hàng của bạn thực hiện; chúng tôi không lưu số thẻ hay thông tin đăng nhập ngân hàng.</li>
-        <li><strong>Dữ liệu kỹ thuật:</strong> loại thiết bị, trình duyệt, nhật ký lỗi và số liệu sử dụng ẩn danh để giữ cho dịch vụ ổn định.</li>
+        <li><strong>weaver.edu.vn</strong> — trang thông tin, thư viện luyện IELTS miễn phí và cổng học tập cho học viên, thành viên Gói Lụa và giáo viên;</li>
+        <li><strong>test.weaver.edu.vn</strong> — nền tảng làm bài kiểm tra đầu vào và thi thử;</li>
+        <li>hệ thống quản lý nội bộ dùng cho nhân viên trung tâm.</li>
+      </ul>
+      <p>Đối với dữ liệu cá nhân trong các dịch vụ này, Weaver là <strong>bên kiểm soát và xử lý dữ liệu cá nhân</strong>: chúng tôi quyết định mục đích, cách thức xử lý và trực tiếp xử lý dữ liệu.</p>
+      <p>Đầu mối bảo vệ dữ liệu cá nhân: <strong>Nguyễn Minh Khoa</strong> — email <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a>, Zalo 0879 570 424.</p>
+
+      <h2 id="vi-2">2. Phạm vi áp dụng</h2>
+      <p>Chính sách này áp dụng cho: học viên của trung tâm; cha mẹ hoặc người giám hộ của học viên; người đăng ký tư vấn hoặc làm bài kiểm tra đầu vào; thành viên Gói Lụa (tài khoản tự đăng ký); người truy cập weaver.edu.vn và test.weaver.edu.vn.</p>
+      <p>Dữ liệu của giáo viên và nhân viên trong công việc (hợp đồng, chấm công, lương) được xử lý theo hợp đồng lao động; câu hỏi về dữ liệu này gửi đầu mối bảo vệ dữ liệu cá nhân nêu trên. Tên hiển thị của giáo viên xuất hiện trong lớp học và tài liệu do giáo viên chia sẻ (mục 6).</p>
+
+      <h2 id="vi-3">3. Dữ liệu chúng tôi xử lý</h2>
+      <h3>Dữ liệu cá nhân cơ bản</h3>
+      <div class="table"><table>
+        <tr><th>Nhóm</th><th>Ví dụ</th><th>Nguồn</th></tr>
+        <tr><td>Danh tính</td><td>họ tên, ngày sinh, ảnh đại diện</td><td>bạn, cha mẹ, nhân viên khi ghi danh; tài khoản Google</td></tr>
+        <tr><td>Liên hệ</td><td>số điện thoại, email, số điện thoại của cha mẹ, khu vực hoặc địa chỉ liên hệ, tên Zalo khi bạn nhắn cho trung tâm qua Zalo</td><td>bạn, cha mẹ, biểu mẫu đặt lịch tư vấn</td></tr>
+        <tr><td>Tài khoản</td><td>email đăng nhập, tên và ảnh từ tài khoản Google, cách đăng nhập, mật khẩu nếu bạn đăng nhập bằng mật khẩu (chỉ lưu dạng băm), thời điểm đăng nhập gần nhất, vai trò</td><td>Google, hệ thống</td></tr>
+        <tr><td>Ghi danh và lớp học</td><td>mục tiêu điểm, kỹ năng cần cải thiện, lịch sử học, lớp, lịch học, điểm danh, nhận xét của giáo viên, kết quả kiểm tra đầu vào</td><td>bạn, giáo viên, nhân viên</td></tr>
+        <tr><td>Kỹ thuật</td><td>loại thiết bị, trình duyệt, địa chỉ IP, thông tin lỗi ứng dụng; nguồn bạn đến khi đăng ký Gói Lụa (chiến dịch, trang giới thiệu)</td><td>thiết bị của bạn</td></tr>
+      </table></div>
+      <h3>Dữ liệu cá nhân nhạy cảm</h3>
+      <p>Một số dữ liệu dưới đây thuộc danh mục dữ liệu nhạy cảm theo pháp luật hoặc có thể ảnh hưởng nhiều đến bạn nếu bị lộ. Chúng tôi chỉ xử lý chúng cho mục đích đã nêu và với biện pháp bảo vệ ở mục 11.</p>
+      <div class="table"><table>
+        <tr><th>Nhóm</th><th>Ví dụ</th></tr>
+        <tr><td>Giọng nói</td><td>bản ghi âm khi bạn luyện và thi phần Nói, văn bản chuyển từ bản ghi, kết quả chấm phát âm từng từ. Chúng tôi <strong>không</strong> dùng giọng nói để nhận dạng bạn.</td></tr>
+        <tr><td>Theo dõi hoạt động học tập trực tuyến</td><td>câu trả lời, điểm, thời gian làm bài, lịch sử luyện tập, chuỗi ngày học, thẻ từ vựng, sự kiện trong lúc thi (rời khỏi tab, dán văn bản, bật/tắt toàn màn hình) dùng để giữ tính trung thực của bài thi</td></tr>
+        <tr><td>Nội dung bạn tự viết hoặc tải lên</td><td>bài viết, ghi chú, tin nhắn gửi trợ lý học tập Faye, phản hồi gửi cho Weaver, ảnh bạn đính kèm vào bài làm. Nội dung này có thể chứa thông tin về đời sống riêng tư nếu bạn tự viết vào.</td></tr>
+        <tr><td>Tài chính</td><td>đơn mua và thanh toán gói thành viên: số tiền, nội dung chuyển khoản. Việc ghi danh và đóng học phí tại trung tâm được trao đổi trực tiếp với bạn (tại trung tâm, qua điện thoại hoặc Zalo); hồ sơ này do nhân viên trung tâm lưu giữ, không lưu trong các ứng dụng của Weaver</td></tr>
+      </table></div>
+      <h3>Dữ liệu chúng tôi không thu thập</h3>
+      <ul>
+        <li>Số căn cước công dân (CCCD) hoặc ảnh giấy tờ tuỳ thân.</li>
+        <li>Số thẻ, mật khẩu hay thông tin đăng nhập ngân hàng: bạn chuyển khoản bằng ứng dụng ngân hàng của chính bạn.</li>
+        <li>Mật khẩu tài khoản Google của bạn.</li>
+        <li>Vị trí chính xác của thiết bị.</li>
       </ul>
 
-      <h2>2. Mục đích sử dụng</h2>
+      <h2 id="vi-4">4. Mục đích và căn cứ xử lý</h2>
+      <p>Với mỗi mục đích cần sự đồng ý, bạn được hỏi riêng; bạn có thể đồng ý mục này mà không đồng ý mục khác, trừ khi mục đó là điều kiện để cung cấp chính dịch vụ (đã ghi rõ bên dưới). Im lặng hay không trả lời không được coi là đồng ý.</p>
+      <div class="table"><table>
+        <tr><th>Mục đích</th><th>Dữ liệu chính</th><th>Căn cứ</th></tr>
+        <tr><td>Cung cấp dịch vụ học tập: tạo tài khoản, xếp lớp, lịch học, bài tập, bài thi, giáo viên chấm và nhận xét, báo cáo tiến bộ, thông báo về việc học</td><td>danh tính, liên hệ, tài khoản, ghi danh, hoạt động học tập, bài làm</td><td>sự đồng ý của bạn (mục “Cung cấp dịch vụ”) và việc thực hiện thoả thuận giữa bạn và Weaver. Bắt buộc để dùng dịch vụ.</td></tr>
+        <tr><td>Chấm và nhận xét bằng trí tuệ nhân tạo (mục 5)</td><td>bài viết, văn bản bài nói, câu trả lời, tin nhắn gửi Faye, ảnh đính kèm bài làm</td><td>sự đồng ý riêng (mục “Chấm và nhận xét bằng AI”). Không bắt buộc.</td></tr>
+        <tr><td>Ghi âm và chấm phát âm phần Nói</td><td>bản ghi âm, văn bản chuyển từ bản ghi</td><td>sự đồng ý riêng (mục “Ghi âm giọng nói”). Không bắt buộc; không đồng ý thì không dùng được bài luyện và bài thi Nói có ghi âm.</td></tr>
+        <tr><td>Lưu trữ và xử lý dữ liệu ngoài Việt Nam (mục 7)</td><td>mọi dữ liệu trên</td><td>sự đồng ý riêng (mục “Chuyển dữ liệu ra nước ngoài”). Bắt buộc, vì Weaver không có máy chủ đặt tại Việt Nam.</td></tr>
+        <tr><td>Thu học phí tại trung tâm, bán gói thành viên, kế toán</td><td>tài chính, danh tính</td><td>thực hiện thoả thuận mua bán và nghĩa vụ theo pháp luật kế toán, thuế</td></tr>
+        <tr><td>Bảo mật, chống gian lận và lạm dụng, phát hiện và sửa lỗi</td><td>kỹ thuật, tài khoản, sự kiện trong lúc thi</td><td>một phần của việc cung cấp dịch vụ và nghĩa vụ bảo vệ dữ liệu theo pháp luật</td></tr>
+        <tr><td>Đánh giá và cải thiện độ chính xác của công cụ chấm (nội bộ)</td><td>bài làm và kết quả chấm; họ tên, email, số điện thoại <strong>được che tự động</strong> trước khi gửi cho AI, nhưng việc che chỉ ở mức tốt nhất có thể (tên bạn tự viết hoặc tự nói trong bài có thể không được che hết); bài luyện Nói lấy từ tài khoản chỉ được dùng khi người học đã đồng ý mục “Chấm và nhận xét bằng AI”</td><td>sự đồng ý riêng (mục “Chấm và nhận xét bằng AI”), không bắt buộc và rút lại được bất cứ lúc nào; với học viên dưới 16 tuổi, do cha mẹ hoặc người giám hộ đồng ý</td></tr>
+        <tr><td>Thống kê truy cập bằng Google Analytics</td><td>trang đã xem, thiết bị, cookie thống kê</td><td>sự đồng ý riêng (cookie thống kê, mục 12). Không bắt buộc.</td></tr>
+        <tr><td>Gửi tin về khoá học, ưu đãi, sự kiện</td><td>tên, email, Zalo</td><td>sự đồng ý riêng (mục “Nhận tin”). Không bắt buộc; huỷ bất cứ lúc nào.</td></tr>
+        <tr><td>Đăng câu chuyện học viên (tên, ảnh, điểm, cảm nhận) trên trang công khai</td><td>những gì bạn đồng ý cho đăng</td><td>sự đồng ý bằng văn bản cho từng lần đăng; với học viên từ đủ 7 tuổi đến dưới 16 tuổi, cần cả học viên và cha mẹ đồng ý</td></tr>
+        <tr><td>Tuân thủ yêu cầu hợp pháp của cơ quan nhà nước có thẩm quyền</td><td>dữ liệu được yêu cầu</td><td>quy định của pháp luật</td></tr>
+      </table></div>
+      <p>Chúng tôi không dùng dữ liệu cho mục đích khác với những mục đích trên mà không thông báo và, khi pháp luật yêu cầu, xin lại sự đồng ý của bạn.</p>
+
+      <h2 id="vi-5">5. Trí tuệ nhân tạo và chấm điểm tự động</h2>
+      <p>Khi bạn đồng ý với mục “Chấm và nhận xét bằng AI”, Weaver dùng mô hình <strong>Claude của Anthropic</strong> (xử lý tại <strong>Hoa Kỳ và các quốc gia khác nơi Anthropic xử lý</strong>) để:</p>
       <ul>
-        <li>Tạo và quản lý tài khoản, xếp lớp, hiển thị lịch học và bài tập.</li>
-        <li>Chấm bài, đưa ra nhận xét và theo dõi tiến bộ của bạn; giáo viên của bạn xem được kết quả học tập.</li>
-        <li>Gửi thông báo liên quan đến việc học (bài tập, lịch học, kết quả).</li>
-        <li>Xử lý gói thành viên và thanh toán.</li>
-        <li>Phát hiện lỗi, bảo mật và cải thiện dịch vụ.</li>
+        <li>đánh dấu lỗi, phân loại cấu trúc câu và từ vựng trong bài viết, gợi ý cách sửa;</li>
+        <li>chấm và nhận xét nội dung bài nói <strong>dưới dạng văn bản</strong> (âm thanh không được gửi cho Anthropic);</li>
+        <li>trả lời câu hỏi của bạn trong trợ lý học tập Faye, dựa trên đề thi, câu trả lời và kết quả của bạn;</li>
+        <li>gợi ý nghĩa, ví dụ cho thẻ từ vựng của bạn, dựa trên từ và câu bạn tự nhập, và dùng câu bạn đang đọc để chọn đúng nghĩa khi tra từ;</li>
+        <li>hỗ trợ giáo viên chấm bài kiểm tra đầu vào và soạn lời khuyên trong báo cáo đầu vào.</li>
       </ul>
-      <p>Chúng tôi <strong>không bán</strong> dữ liệu cá nhân và không dùng dữ liệu của bạn cho quảng cáo.</p>
+      <p>Từ điển và nút dịch trong bài thi gửi cho Anthropic <strong>chỉ từ hoặc câu của đề thi</strong>, không gửi bài làm hay thông tin của bạn, nên vẫn hoạt động khi bạn không đồng ý mục “Chấm và nhận xét bằng AI”.</p>
+      <p>Phần Nói còn dùng hai dịch vụ chuyên về giọng nói: <strong>Deepgram (Hoa Kỳ)</strong> chuyển bản ghi thành văn bản, với yêu cầu không dùng bản ghi để cải thiện mô hình của Deepgram; <strong>Microsoft Azure AI Speech (Singapore)</strong> chấm phát âm từng từ.</p>
+      <p>Tính năng “Chấm thử nhanh” trên trang công khai không cần tài khoản: bản ghi được chuyển thành văn bản (Deepgram) và câu trả lời được chấm bằng AI (Anthropic), chỉ trong bộ nhớ; <strong>Weaver không lưu lại</strong> bản ghi hay câu trả lời (nhà cung cấp giữ dữ liệu theo điều khoản của họ, như nêu dưới đây). Nếu bạn dùng nút nhập bằng giọng nói của trình duyệt, âm thanh được nhà cung cấp trình duyệt xử lý (ví dụ Google với Chrome) theo chính sách của họ.</p>
+      <p><strong>Những gì được gửi:</strong> nội dung bài làm, đề bài, câu trả lời, điểm, tin nhắn bạn gửi và <strong>ảnh bạn đính kèm bài làm</strong>. Với các tính năng chấm, nhận xét và trợ lý học tập ở trên, chúng tôi <strong>không gửi kèm họ tên, email hay số điện thoại</strong> của bạn; nếu bạn tự viết thông tin cá nhân vào bài, thông tin đó đi cùng bài làm, và chữ nhìn thấy trong ảnh (ví dụ tên viết trên trang giấy) được gửi nguyên như vậy. Theo điều khoản thương mại của các nhà cung cấp, dữ liệu gửi qua giao diện lập trình (API) không được dùng để huấn luyện mô hình của họ. <strong>Weaver không lưu lại</strong> dữ liệu ở phía nhà cung cấp; Anthropic giữ dữ liệu gửi qua API trong một thời hạn giới hạn theo điều khoản của họ (tối đa 30 ngày), lâu hơn nếu hệ thống an toàn của họ đánh dấu nội dung.</p>
+      <p><strong>Điểm do AI hỗ trợ là ước tính</strong> để bạn luyện tập, không phải điểm IELTS chính thức. Không quyết định nào có hệ quả pháp lý hay ảnh hưởng đáng kể đến bạn được đưa ra chỉ bằng máy: việc xếp lớp và kết quả kiểm tra đầu vào do giáo viên hoặc nhân viên học vụ quyết định. Nếu không đồng ý với một kết quả, bạn có thể nhắn Weaver qua Zalo hoặc email để <strong>giáo viên chấm lại</strong>.</p>
+      <p>Không đồng ý hoặc rút lại sự đồng ý với mục “Chấm và nhận xét bằng AI”: bạn vẫn học và làm bài được; bài viết, bài nói không được AI chấm và nhận xét, và trợ lý Faye không hoạt động. Học viên tại trung tâm vẫn được giáo viên chấm bài theo lớp.</p>
+      <p>Nhân viên trung tâm cũng dùng một trợ lý AI nội bộ (cùng nhà cung cấp Anthropic) để tra cứu thông tin vận hành như lịch học và danh sách học viên. Khi nhân viên hỏi về một học viên hoặc người đăng ký tư vấn, trợ lý gửi cho Anthropic <strong>họ tên, thông tin liên hệ (kể cả số điện thoại của cha mẹ), lớp và kết quả bài thi</strong> của người đó. Việc này không phụ thuộc mục “Chấm và nhận xét bằng AI” (mục đó áp dụng cho các tính năng chấm, nhận xét và trợ lý học tập ở trên). Căn cứ: việc thực hiện thoả thuận giữa bạn và Weaver và sự đồng ý của bạn (mục “Cung cấp dịch vụ”), cho cùng mục đích vận hành lớp học như khi nhân viên tự tra cứu. Trợ lý này chỉ dành cho nhân viên được phân quyền.</p>
 
-      <h2>3. Bên xử lý dữ liệu</h2>
-      <p>Để vận hành dịch vụ, chúng tôi dùng các nhà cung cấp sau; họ chỉ xử lý dữ liệu theo chỉ dẫn của chúng tôi:</p>
+      <h2 id="vi-6">6. Ai được xem và nhận dữ liệu của bạn</h2>
+      <h3>Trong Weaver và trong ứng dụng</h3>
       <ul>
-        <li><strong>Google (Firebase, Google Cloud):</strong> đăng nhập, lưu trữ dữ liệu, máy chủ, thống kê sử dụng.</li>
-        <li><strong>Microsoft Azure:</strong> phân tích phát âm trong bản ghi âm phần thi Nói.</li>
-        <li><strong>DeepSeek:</strong> hỗ trợ đánh dấu lỗi sai và phân loại cấu trúc câu từ trong bài viết, bài nói (chỉ gửi nội dung bài làm, không gửi tên, email hay bản ghi âm của học sinh).</li>
-        <li><strong>Algolia:</strong> tìm kiếm trong thư viện bài học.</li>
-        <li><strong>Sentry:</strong> báo cáo lỗi ứng dụng.</li>
-        <li><strong>SePay:</strong> xác nhận chuyển khoản ngân hàng cho gói thành viên.</li>
-        <li><strong>Zalo:</strong> gửi thông báo nếu bạn hoặc trung tâm đã kết nối Zalo.</li>
+        <li><strong>Bạn</strong> (và cha mẹ, nếu bạn dưới 16 tuổi).</li>
+        <li><strong>Giáo viên và nhân viên của Weaver</strong> theo vai trò được phân quyền: giáo viên xem bài làm và kết quả để chấm và hướng dẫn; nhân viên học vụ, tư vấn và kế toán xem dữ liệu cần cho công việc của họ.</li>
+        <li><strong>Bạn cùng lớp</strong> thấy tên và ảnh đại diện của nhau trong danh sách lớp.</li>
+        <li><strong>Người học khác</strong> thấy tên hiển thị, ảnh đại diện và thành tích luyện tập của bạn trên bảng xếp hạng. Ảnh đại diện được lưu ở địa chỉ không cần đăng nhập để hiển thị nhanh.</li>
+      </ul>
+      <h3>Nhà cung cấp dịch vụ (bên xử lý dữ liệu)</h3>
+      <p>Các nhà cung cấp dưới đây chỉ xử lý dữ liệu theo chỉ dẫn của Weaver và theo thoả thuận xử lý dữ liệu với Weaver.</p>
+      <div class="table"><table>
+        <tr><th>Nhà cung cấp</th><th>Việc họ làm</th><th>Dữ liệu</th><th>Nơi xử lý</th></tr>
+        <tr><td>Google LLC — Google Cloud, Firebase</td><td>đăng nhập, cơ sở dữ liệu, lưu tệp, máy chủ, sao lưu, nhật ký hệ thống, thống kê nội bộ (BigQuery, đã bỏ tên và liên hệ), gửi thông báo đẩy (qua dịch vụ đẩy của Apple và trình duyệt), chống bot (reCAPTCHA), phông chữ web (Google Fonts nhận địa chỉ IP khi tải trang)</td><td>mọi dữ liệu trong mục 3</td><td>Singapore (asia-southeast1); ảnh đại diện, ảnh chụp màn hình báo lỗi bài thi, bản ghi âm phần Nói tạo trước tháng 10/2026 và bản xuất dữ liệu bạn tải về (lưu tạm tối đa 1 ngày) tại Hoa Kỳ (us-east1); dịch vụ đăng nhập và phân phối nội dung toàn cầu</td></tr>
+        <tr><td>Google LLC — Google Analytics</td><td>thống kê truy cập, chỉ khi bạn đồng ý</td><td>trang đã xem, thiết bị, cookie thống kê</td><td>Hoa Kỳ</td></tr>
+        <tr><td>Google LLC — YouTube</td><td>phát video trong bài nghe chép chính tả, ở chế độ bảo mật nâng cao (youtube-nocookie.com)</td><td>địa chỉ IP, trình duyệt khi bạn phát video</td><td>Hoa Kỳ</td></tr>
+        <tr><td>Anthropic PBC</td><td>trí tuệ nhân tạo (mục 5)</td><td>bài làm, văn bản bài nói, tin nhắn, ảnh đính kèm bài làm; với trợ lý nội bộ của nhân viên: họ tên, liên hệ (kể cả số điện thoại cha mẹ), lớp và kết quả thi của học viên và người đăng ký tư vấn</td><td>Hoa Kỳ và các quốc gia khác nơi Anthropic xử lý</td></tr>
+        <tr><td>Deepgram, Inc.</td><td>chuyển giọng nói thành văn bản</td><td>bản ghi âm phần Nói</td><td>Hoa Kỳ</td></tr>
+        <tr><td>Microsoft Corporation — Azure AI Speech</td><td>chấm phát âm</td><td>đoạn ghi âm và văn bản tương ứng</td><td>Singapore</td></tr>
+        <tr><td>Microsoft Corporation — Microsoft Teams</td><td>lớp học trực tuyến, báo cáo điểm danh</td><td>tên hiển thị hoặc email khi vào lớp, thời gian vào và rời lớp</td><td>Đông Nam Á</td></tr>
+        <tr><td>Resend, Inc.</td><td>gửi email (thông tin tài khoản, mã đăng nhập, lịch tư vấn, thông báo gói thành viên)</td><td>email, tên, nội dung email</td><td>Hoa Kỳ</td></tr>
+        <tr><td>Functional Software, Inc. — Sentry</td><td>báo cáo lỗi ứng dụng; nội dung trên màn hình được che, không lưu địa chỉ IP</td><td>thông tin lỗi, đường dẫn trang, thiết bị; bản ghi lại thao tác trên trang (đã che toàn bộ chữ và hình); phản hồi bạn tự gửi</td><td>Hoa Kỳ</td></tr>
+        <tr><td>Algolia</td><td>tìm kiếm trong thư viện bài học</td><td>từ khoá tìm kiếm và địa chỉ IP từ trình duyệt; tên hiển thị của giáo viên trên bộ thẻ được chia sẻ</td><td>Pháp (EU)</td></tr>
+        <tr><td>Công ty Cổ phần VNG — Zalo</td><td>tin nhắn nội bộ cho giáo viên và nhân viên (có thể nêu tên học viên và lớp); trao đổi khi bạn nhắn cho trung tâm qua Zalo</td><td>tên, lớp, nội dung tin nhắn</td><td>Việt Nam</td></tr>
+        <tr><td>SePay (Công ty Cổ phần SePay)</td><td>xác nhận giao dịch chuyển khoản cho gói thành viên</td><td>số tiền, nội dung chuyển khoản, thời gian</td><td>Việt Nam</td></tr>
+        <tr><td>Telegram (Telegram FZ-LLC)</td><td>cảnh báo vận hành cho đội ngũ kỹ thuật của Weaver; chủ yếu là mã kỹ thuật, một số cảnh báo có thể kèm tên hiển thị</td><td>mã tài khoản, mã bài thi, mô tả lỗi</td><td>Các Tiểu vương quốc Ả Rập Thống nhất / toàn cầu</td></tr>
+      </table></div>
+      <h3>Bên khác</h3>
+      <ul>
+        <li>Cơ quan nhà nước có thẩm quyền, khi pháp luật yêu cầu.</li>
+        <li>Ngân hàng của bạn và của Weaver, khi bạn chuyển khoản.</li>
+        <li>Nếu Weaver sáp nhập, chia tách hoặc chuyển nhượng hoạt động, dữ liệu có thể được chuyển cho đơn vị kế thừa; chúng tôi sẽ thông báo trước cho bạn.</li>
+      </ul>
+      <p>Chúng tôi <strong>không bán</strong> dữ liệu cá nhân và không chia sẻ dữ liệu cho bên khác để quảng cáo.</p>
+
+      <h2 id="vi-7">7. Chuyển dữ liệu ra nước ngoài</h2>
+      <p>Weaver không có máy chủ đặt tại Việt Nam. Dữ liệu của bạn được lưu chủ yếu tại <strong>Singapore</strong> và <strong>Hoa Kỳ</strong>, và được các nhà cung cấp ở mục 6 xử lý tại quốc gia nêu trong bảng. Khi chuyển dữ liệu ra nước ngoài, chúng tôi:</p>
+      <ul>
+        <li>chỉ chuyển dữ liệu cần cho từng việc (ví dụ: các tính năng chấm bằng AI chỉ nhận nội dung bài làm, không kèm tên; trợ lý nội bộ của nhân viên nhận thông tin của người được hỏi, như nêu ở mục 5);</li>
+        <li>chọn nhà cung cấp có thoả thuận xử lý dữ liệu và biện pháp bảo mật phù hợp;</li>
+        <li>lập và cập nhật hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an theo quy định.</li>
+      </ul>
+      <p>Bạn đồng ý với việc chuyển dữ liệu này qua mục “Chuyển dữ liệu ra nước ngoài” khi bắt đầu dùng dịch vụ.</p>
+
+      <h2 id="vi-8">8. Thời gian lưu trữ</h2>
+      <p>Chúng tôi chỉ giữ dữ liệu trong thời gian cần cho mục đích đã nêu. Hết thời hạn, dữ liệu bị xoá hẳn hoặc khử nhận dạng không thể khôi phục.</p>
+      <div class="table"><table>
+        <tr><th>Dữ liệu</th><th>Thời gian lưu</th></tr>
+        <tr><td>Tài khoản, hồ sơ và dữ liệu học tập (bài làm, điểm, bài viết, văn bản bài nói, thẻ từ vựng, chuỗi ngày học, trò chuyện với Faye, ghi chú)</td><td>trong thời gian tài khoản hoạt động; xoá sau <strong>24 tháng</strong> kể từ thời điểm muộn hơn giữa ngày kết thúc khoá học cuối cùng và lần đăng nhập cuối; hoặc sớm hơn khi bạn yêu cầu xoá</td></tr>
+        <tr><td>Bản ghi âm gốc phần Nói (kể cả bản ghi âm bài kiểm tra đầu vào và bài thi Nói thử)</td><td>90 ngày</td></tr>
+        <tr><td>Bản nghe lại bài thi Nói và kết quả chấm phát âm</td><td>12 tháng</td></tr>
+        <tr><td>Thông tin đăng ký tư vấn, kiểm tra đầu vào của người chưa ghi danh</td><td>12 tháng kể từ lần liên hệ cuối</td></tr>
+        <tr><td>Bài kiểm tra đầu vào làm không cần tài khoản</td><td>12 tháng</td></tr>
+        <tr><td>Chứng từ tài chính (đơn mua và thanh toán gói thành viên)</td><td>10 năm theo pháp luật kế toán, kể cả sau khi xoá tài khoản; chỉ giữ thông tin cần cho kế toán</td></tr>
+        <tr><td>Bằng chứng về sự đồng ý của bạn</td><td>trong thời gian tài khoản hoạt động và 5 năm sau khi bạn rút lại sự đồng ý hoặc xoá tài khoản</td></tr>
+        <tr><td>Bản ghi đã xoá tài khoản (chỉ mã tài khoản, vai trò, ngày xoá, người thực hiện)</td><td>5 năm</td></tr>
+        <tr><td>Phản hồi và yêu cầu hỗ trợ</td><td>24 tháng</td></tr>
+        <tr><td>Báo cáo lỗi bài thi (ảnh chụp màn hình, nhật ký trình duyệt)</td><td>90 ngày</td></tr>
+        <tr><td>Bản xuất dữ liệu bạn tải về</td><td>1 ngày (lưu tạm tại Hoa Kỳ)</td></tr>
+        <tr><td>Dữ liệu gửi cho nhà cung cấp AI</td><td>Weaver không lưu lại ở phía nhà cung cấp; Anthropic giữ theo điều khoản của họ (mục 5)</td></tr>
+        <tr><td>Hàng đợi thông báo và nhật ký gửi tin</td><td>30 ngày</td></tr>
+        <tr><td>Báo cáo điểm danh gốc của lớp trực tuyến</td><td>90 ngày (điểm danh của buổi học được giữ cùng hồ sơ lớp)</td></tr>
+        <tr><td>Lịch sử chỉnh sửa buổi học</td><td>12 tháng</td></tr>
+        <tr><td>Đường dẫn điền sẵn thông tin</td><td>30 ngày</td></tr>
+        <tr><td>Nhật ký hệ thống</td><td>30 ngày</td></tr>
+        <tr><td>Dữ liệu thống kê nội bộ (đã bỏ tên, liên hệ, ngày sinh)</td><td>24 tháng</td></tr>
+        <tr><td>Bản sao lưu cơ sở dữ liệu</td><td>tối đa 30 ngày; dữ liệu đã xoá biến mất khỏi bản sao lưu khi bản sao lưu hết hạn</td></tr>
+        <tr><td>Báo cáo lỗi ứng dụng tại Sentry</td><td>tối đa 30 ngày</td></tr>
+      </table></div>
+
+      <h2 id="vi-9">9. Quyền của bạn và cách thực hiện</h2>
+      <p>Bạn có quyền:</p>
+      <ul>
+        <li><strong>được biết</strong> về việc xử lý dữ liệu của mình (chính sách này);</li>
+        <li><strong>đồng ý hoặc không đồng ý</strong>, và <strong>rút lại sự đồng ý</strong> bất cứ lúc nào. Việc rút lại không ảnh hưởng đến việc xử lý đã diễn ra trước đó;</li>
+        <li><strong>xem, chỉnh sửa</strong> hoặc yêu cầu chỉnh sửa dữ liệu;</li>
+        <li><strong>nhận bản sao</strong> dữ liệu của mình ở định dạng máy đọc được;</li>
+        <li>yêu cầu <strong>xoá</strong> dữ liệu, <strong>hạn chế</strong> xử lý, hoặc <strong>phản đối</strong> việc xử lý;</li>
+        <li>yêu cầu chúng tôi áp dụng biện pháp bảo vệ dữ liệu của bạn;</li>
+        <li><strong>khiếu nại, tố cáo, khởi kiện</strong> và yêu cầu bồi thường thiệt hại theo quy định của pháp luật.</li>
+      </ul>
+      <p>Bạn cũng có nghĩa vụ tự bảo vệ dữ liệu cá nhân của mình; tôn trọng dữ liệu cá nhân của người khác (ví dụ: không đưa thông tin của bạn cùng lớp vào bài làm hay tin nhắn khi họ chưa đồng ý); cung cấp dữ liệu đầy đủ, chính xác khi đăng ký và khi đồng ý; và tuân thủ pháp luật về bảo vệ dữ liệu cá nhân.</p>
+      <h3>Cách thực hiện</h3>
+      <ul>
+        <li><strong>Tự thực hiện trong cổng học tập</strong> (trang Hồ sơ): sửa thông tin cá nhân, tải về dữ liệu của bạn, xem và thay đổi các sự đồng ý, gửi yêu cầu xoá tài khoản.</li>
+        <li><strong>Email</strong> <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a> hoặc Zalo 0879 570 424, hoặc trực tiếp tại trung tâm. Vui lòng ghi rõ yêu cầu và email tài khoản. Chúng tôi có thể xác minh danh tính của bạn trước khi thực hiện để bảo vệ dữ liệu của bạn.</li>
+        <li>Bạn cũng có thể gỡ quyền truy cập của Weaver vào tài khoản Google tại <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+      </ul>
+      <h3>Thời hạn phản hồi</h3>
+      <p>Chúng tôi xác nhận đã nhận yêu cầu trong <strong>2 ngày làm việc</strong> và thực hiện:</p>
+      <div class="table"><table>
+        <tr><th>Yêu cầu</th><th>Thực hiện trong</th></tr>
+        <tr><td>Xem, chỉnh sửa, nhận bản sao dữ liệu</td><td>10 ngày (15 ngày nếu cần nhà cung cấp phối hợp)</td></tr>
+        <tr><td>Rút lại sự đồng ý, hạn chế xử lý, phản đối xử lý</td><td>15 ngày (20 ngày nếu cần nhà cung cấp phối hợp)</td></tr>
+        <tr><td>Xoá dữ liệu</td><td>20 ngày (30 ngày nếu cần nhà cung cấp phối hợp)</td></tr>
+      </table></div>
+      <p>Nếu cần thêm thời gian, chúng tôi báo cho bạn lý do và được gia hạn một lần theo quy định. Việc thực hiện quyền là miễn phí.</p>
+      <h3>Giới hạn của việc xoá</h3>
+      <ul>
+        <li>Chứng từ tài chính được giữ 10 năm theo pháp luật kế toán; các thông tin khác trên đó bị xoá.</li>
+        <li>Điểm danh và nhận xét đã ghi trong buổi học đã diễn ra có thể được giữ cùng hồ sơ lớp và hồ sơ trả lương giáo viên, ở mức cần thiết.</li>
+        <li>Dữ liệu trong bản sao lưu biến mất khi bản sao lưu hết hạn (tối đa 30 ngày).</li>
+        <li>Chúng tôi yêu cầu các nhà cung cấp xoá dữ liệu họ còn giữ theo thoả thuận với họ.</li>
+      </ul>
+      <p>Nếu cho rằng quyền của mình bị xâm phạm, bạn có thể khiếu nại tới Weaver hoặc tới cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc <strong>Bộ Công an</strong> (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao), hoặc khởi kiện tại Toà án có thẩm quyền.</p>
+
+      <h2 id="vi-10">10. Trẻ em và người chưa thành niên</h2>
+      <ul>
+        <li>Với học viên <strong>dưới 16 tuổi</strong>, cha mẹ hoặc người giám hộ hợp pháp đọc chính sách này, đồng ý thay cho học viên và thay mặt học viên thực hiện các quyền ở mục 9. Chúng tôi lưu lại sự đồng ý đó và có thể liên hệ cha mẹ để xác nhận.</li>
+        <li>Nếu biết một tài khoản của người dưới 16 tuổi chưa có sự đồng ý của cha mẹ, chúng tôi tạm dừng xử lý dữ liệu ngoài mức cần thiết để liên hệ cha mẹ, và xoá dữ liệu nếu không nhận được sự đồng ý.</li>
+        <li>Chúng tôi không công khai hình ảnh, kết quả hay thông tin riêng tư của học viên từ đủ 7 tuổi đến dưới 16 tuổi nếu không có sự đồng ý của <strong>cả học viên và cha mẹ</strong>.</li>
+        <li>Khi cha mẹ rút lại sự đồng ý, chúng tôi ngừng xử lý dữ liệu của học viên, trừ trường hợp pháp luật có quy định khác.</li>
       </ul>
 
-      <h2>4. Lưu trữ và bảo mật</h2>
-      <p>Dữ liệu được lưu trên hạ tầng Google Cloud, truyền qua kết nối mã hoá (HTTPS) và chỉ những người có thẩm quyền (bạn, giáo viên phụ trách, nhân viên trung tâm) mới truy cập được. Chúng tôi giữ dữ liệu trong thời gian bạn còn sử dụng dịch vụ và xoá hoặc ẩn danh khi bạn yêu cầu xoá tài khoản, trừ khi pháp luật yêu cầu lưu lại (ví dụ: chứng từ thanh toán).</p>
+      <h2 id="vi-11">11. Biện pháp bảo vệ dữ liệu</h2>
+      <ul>
+        <li>Mọi kết nối tới dịch vụ đều được mã hoá (HTTPS, bắt buộc HSTS); dữ liệu lưu trên Google Cloud được mã hoá khi lưu trữ.</li>
+        <li>Quyền truy cập được phân theo vai trò bằng quy tắc bảo mật của cơ sở dữ liệu; mặc định từ chối mọi truy cập không được cho phép. Kết quả học tập chỉ được ghi qua máy chủ, không ghi trực tiếp từ trình duyệt.</li>
+        <li>Đăng nhập bằng Google, mã một lần gửi qua email, hoặc email và mật khẩu; mã và mật khẩu chỉ được lưu dưới dạng băm, mã hết hạn sau thời gian ngắn. Weaver không lưu mật khẩu Google của bạn.</li>
+        <li>Khoá bí mật của dịch vụ được lưu trong Google Secret Manager, không nằm trong mã nguồn.</li>
+        <li>Truy cập vào cơ sở dữ liệu được ghi nhật ký kiểm toán; nhật ký hệ thống không ghi họ tên, email hay nội dung bài làm và được xoá sau 30 ngày.</li>
+        <li>Kho lưu bản ghi âm phần Nói của cổng học tập chặn mọi truy cập công khai. Bản ghi âm bài kiểm tra đầu vào làm không cần tài khoản được lưu ở kho riêng và chỉ mở được bằng đường dẫn có mã bí mật cấp cho từng bài.</li>
+        <li>Biểu mẫu công khai được bảo vệ chống bot (reCAPTCHA).</li>
+        <li>Báo cáo lỗi ứng dụng che nội dung hiển thị trên màn hình và không lưu địa chỉ IP.</li>
+        <li>Cơ sở dữ liệu được sao lưu tự động (khôi phục theo thời điểm trong 7 ngày, bản sao hằng tuần giữ 30 ngày) và được bật chống xoá nhầm.</li>
+      </ul>
 
-      <h2>5. Quyền của bạn</h2>
-      <p>Theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, bạn có quyền yêu cầu xem, chỉnh sửa, xoá dữ liệu, rút lại sự đồng ý hoặc phản đối việc xử lý. Hãy liên hệ với chúng tôi qua email bên dưới; chúng tôi sẽ phản hồi trong thời hạn luật định. Bạn cũng có thể gỡ quyền truy cập của Weaver tại <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+      <h2 id="vi-12">12. Cookie và lưu trữ trên trình duyệt</h2>
+      <div class="table"><table>
+        <tr><th>Loại</th><th>Dùng để</th><th>Cần đồng ý?</th></tr>
+        <tr><td>Cần thiết</td><td>giữ phiên đăng nhập, lưu tuỳ chọn hiển thị, lưu trên thiết bị của bạn thông tin bạn đã điền vào biểu mẫu và bài đang làm dở (để không mất khi tải lại trang), chống bot</td><td>không — thiếu chúng dịch vụ không hoạt động</td></tr>
+        <tr><td>Thống kê</td><td>Google Analytics đo lượt truy cập để cải thiện ứng dụng</td><td>có — chỉ bật khi bạn đồng ý; tắt bất cứ lúc nào</td></tr>
+        <tr><td>Nội dung nhúng</td><td>video YouTube ở chế độ bảo mật nâng cao, không đặt cookie theo dõi trước khi bạn phát video</td><td>không</td></tr>
+      </table></div>
+      <p>Chúng tôi không dùng cookie quảng cáo.</p>
 
-      <h2>6. Trẻ vị thành niên</h2>
-      <p>Với học viên dưới 16 tuổi, tài khoản được tạo cùng sự đồng ý của cha mẹ hoặc người giám hộ khi đăng ký học tại trung tâm. Cha mẹ có thể liên hệ chúng tôi để thực hiện các quyền ở mục 5 thay cho con.</p>
+      <h2 id="vi-13">13. Khi xảy ra sự cố dữ liệu</h2>
+      <p>Nếu phát hiện vi phạm về bảo vệ dữ liệu cá nhân, chúng tôi sẽ khắc phục ngay, thông báo cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an <strong>trong vòng 72 giờ</strong> kể từ khi phát hiện, và thông báo cho bạn khi sự cố có thể ảnh hưởng đến quyền, lợi ích của bạn, kèm hướng dẫn bạn có thể làm gì. Chúng tôi lưu hồ sơ về sự cố và cách xử lý.</p>
 
-      <h2>7. Thay đổi chính sách</h2>
-      <p>Khi chính sách thay đổi, chúng tôi cập nhật ngày ở đầu trang và thông báo trong ứng dụng nếu thay đổi là đáng kể.</p>
+      <h2 id="vi-14">14. Thay đổi chính sách và lịch sử phiên bản</h2>
+      <p>Mỗi phiên bản có mã phiên bản và ngày hiệu lực ở đầu trang. Khi thay đổi đáng kể (thêm mục đích, thêm nhà cung cấp, thay đổi nơi lưu trữ), chúng tôi thông báo trong ứng dụng trước khi áp dụng và, nếu thay đổi cần sự đồng ý mới, chúng tôi hỏi lại bạn.</p>
+      <div class="table"><table>
+        <tr><th>Phiên bản</th><th>Thay đổi</th></tr>
+        <tr><td>2026-12-06 (hiệu lực 08/12/2026)</td><td>Viết lại theo Luật Bảo vệ dữ liệu cá nhân 2025 và Nghị định 356/2025/NĐ-CP: thêm danh tính bên kiểm soát dữ liệu, dữ liệu nhạy cảm, căn cứ và sự đồng ý theo từng mục đích, danh sách đầy đủ nhà cung cấp và quốc gia, chuyển dữ liệu ra nước ngoài, thời gian lưu trữ, cách thực hiện quyền và thời hạn, trẻ em, biện pháp bảo vệ, cookie, xử lý sự cố. Dịch vụ AI chuyển sang Anthropic. Ngừng thu thập số CCCD.</td></tr>
+        <tr><td>26/11/2026</td><td>Chính sách quyền riêng tư đầu tiên.</td></tr>
+      </table></div>
 
-      <h2>8. Liên hệ</h2>
-      <p>Weaver English — email: <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a> · website: <a href="https://weaver.edu.vn">weaver.edu.vn</a></p>
+      <h2 id="vi-15">15. Liên hệ</h2>
+      <p>CÔNG TY TNHH WEAVER ENGLISH (Weaver English) · Mã số thuế 0317563812 · Trụ sở: 157/30 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam<br />
+      Cơ sở: 157/30 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh<br />
+      Email: <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a> · Zalo: 0879 570 424 · Website: <a href="https://weaver.edu.vn">weaver.edu.vn</a></p>
     </section>
 
+    <!-- ===================================================================== ENGLISH -->
     <section id="en" lang="en">
-      <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 26 November 2026</p>
-      <p>Weaver English (“Weaver”, “we”) operates the learning portal <strong>weaver.edu.vn</strong> and the exam platform <strong>test.weaver.edu.vn</strong>. This policy explains what data we collect, why, and the rights you have.</p>
+      <h1>Personal Data Protection Notice</h1>
+      <p class="meta">Version 2026-12-06 · Effective from: 8 December 2026 · Replaces the “Privacy Policy” of 26 November 2026</p>
+      <p><em>This English version is provided for convenience. If it differs from the Vietnamese version, the Vietnamese version prevails.</em></p>
 
-      <h2>1. Data we collect</h2>
+      <div class="summary">
+        <p><strong>Summary</strong></p>
+        <ul>
+          <li>We use your data to teach, grade work, track progress, place you in classes, collect fees and keep the service secure. We <strong>do not sell</strong> data and do not use it to advertise for others.</li>
+          <li>With your consent, your essays, Speaking answers (as text) and questions to the study assistant are <strong>graded and commented on with AI assistance</strong>. A teacher can review the result.</li>
+          <li>Speaking recordings are transcribed and scored for pronunciation; <strong>the original recording is deleted after 90 days</strong>.</li>
+          <li>Data is stored on Google Cloud in <strong>Singapore</strong> and the USA; some providers process data in the USA. Section 7 has the full picture.</li>
+          <li>You can view, download, correct and delete your data and withdraw consent at any time, in the learning portal or by email to <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a>.</li>
+          <li>Students under 16 need a parent’s or guardian’s consent.</li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <p><strong>Contents</strong></p>
+        <ol>
+          <li><a href="#en-1">Who we are</a></li>
+          <li><a href="#en-2">Scope</a></li>
+          <li><a href="#en-3">Data we process</a></li>
+          <li><a href="#en-4">Purposes and legal basis</a></li>
+          <li><a href="#en-5">Artificial intelligence and automated grading</a></li>
+          <li><a href="#en-6">Who can see and receive your data</a></li>
+          <li><a href="#en-7">Transfers outside Vietnam</a></li>
+          <li><a href="#en-8">How long we keep data</a></li>
+          <li><a href="#en-9">Your rights and how to use them</a></li>
+          <li><a href="#en-10">Children and minors</a></li>
+          <li><a href="#en-11">How we protect data</a></li>
+          <li><a href="#en-12">Cookies and browser storage</a></li>
+          <li><a href="#en-13">If a data incident happens</a></li>
+          <li><a href="#en-14">Changes and version history</a></li>
+          <li><a href="#en-15">Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="en-1">1. Who we are</h2>
+      <p>Weaver English (“Weaver”, “we”) is a brand of <strong>CÔNG TY TNHH WEAVER ENGLISH</strong>, tax code <strong>0317563812</strong>, registered office <strong>157/30 Nguyen Gia Tri, Thanh My Tay Ward, Ho Chi Minh City, Vietnam</strong>. We run an IELTS preparation centre at 157/30 Nguyen Gia Tri, Thanh My Tay Ward, Ho Chi Minh City, and these online services:</p>
       <ul>
-        <li><strong>Account information:</strong> when you sign in with Google we receive your name, email address and profile picture. We never receive your Google password.</li>
-        <li><strong>Contact and enrolment details</strong> provided by you or the centre: phone number, class, schedule, target score.</li>
-        <li><strong>Learning data:</strong> answers, essays, Speaking recordings, scores, progress, flashcards and practice history.</li>
-        <li><strong>Payments:</strong> membership order details (plan, amount, status). Transfers are made through your own bank; we do not store card numbers or banking credentials.</li>
-        <li><strong>Technical data:</strong> device and browser type, error logs and aggregate usage statistics used to keep the service reliable.</li>
+        <li><strong>weaver.edu.vn</strong> — information pages, a free IELTS practice library and the learning portal for students, Gói Lụa members and teachers;</li>
+        <li><strong>test.weaver.edu.vn</strong> — placement and mock tests;</li>
+        <li>an internal management system used by centre staff.</li>
+      </ul>
+      <p>For personal data in these services Weaver is the <strong>personal data controller and processor</strong>: we decide why and how data is processed and we process it ourselves.</p>
+      <p>Data protection contact: <strong>Nguyễn Minh Khoa</strong> — email <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a>, Zalo 0879 570 424.</p>
+
+      <h2 id="en-2">2. Scope</h2>
+      <p>This notice covers: the centre’s students; their parents or guardians; people who book a consultation or take a placement test; Gói Lụa members (self-registered accounts); visitors to weaver.edu.vn and test.weaver.edu.vn.</p>
+      <p>Teachers’ and staff members’ employment data (contracts, attendance, pay) is processed under their employment contract; questions about it go to the data protection contact above. A teacher’s display name appears in classes and in materials the teacher shares (section 6).</p>
+
+      <h2 id="en-3">3. Data we process</h2>
+      <h3>Basic personal data</h3>
+      <div class="table"><table>
+        <tr><th>Group</th><th>Examples</th><th>Source</th></tr>
+        <tr><td>Identity</td><td>name, date of birth, profile photo</td><td>you, your parent, staff at enrolment; your Google account</td></tr>
+        <tr><td>Contact</td><td>phone, email, a parent’s phone, area or contact address, your Zalo name when you message the centre on Zalo</td><td>you, your parent, the consultation booking form</td></tr>
+        <tr><td>Account</td><td>sign-in email, name and photo from your Google account, sign-in method, your password if you sign in with one (stored only as a hash), last sign-in time, role</td><td>Google, the system</td></tr>
+        <tr><td>Enrolment and classes</td><td>target score, skills to improve, learning history, class, schedule, attendance, teacher comments, placement results</td><td>you, teachers, staff</td></tr>
+        <tr><td>Technical</td><td>device type, browser, IP address, app error details; where you came from when you signed up for Gói Lụa (campaign, referring page)</td><td>your device</td></tr>
+      </table></div>
+      <h3>Sensitive personal data</h3>
+      <p>Some of the data below is sensitive under Vietnamese law or could affect you seriously if exposed. We process it only for the stated purposes, with the safeguards in section 11.</p>
+      <div class="table"><table>
+        <tr><th>Group</th><th>Examples</th></tr>
+        <tr><td>Voice</td><td>recordings made when you practise or sit Speaking tasks, their transcripts, per-word pronunciation results. We <strong>do not</strong> use your voice to identify you.</td></tr>
+        <tr><td>Tracking of online learning activity</td><td>answers, scores, time on task, practice history, study streaks, flashcards, in-exam events (leaving the tab, pasting, entering/leaving full screen) used to keep tests fair</td></tr>
+        <tr><td>Content you write or upload</td><td>essays, notes, messages to the Faye study assistant, feedback to Weaver, images you attach to an answer. It can contain private-life information if you write it in.</td></tr>
+        <tr><td>Financial</td><td>membership orders and payments: amounts, bank-transfer descriptions. Enrolment and tuition at the centre are arranged with you directly (at the centre, by phone or on Zalo); those records are kept by centre staff, not in Weaver’s apps</td></tr>
+      </table></div>
+      <h3>Data we do not collect</h3>
+      <ul>
+        <li>Citizen ID (CCCD) numbers or images of identity documents.</li>
+        <li>Card numbers, passwords or banking log-ins: you transfer money from your own banking app.</li>
+        <li>Your Google account password.</li>
+        <li>Your device’s precise location.</li>
       </ul>
 
-      <h2>2. How we use it</h2>
+      <h2 id="en-4">4. Purposes and legal basis</h2>
+      <p>For each purpose that needs consent you are asked separately; you can agree to one without agreeing to another, unless it is a condition of the service itself (marked below). Silence or no answer is never consent.</p>
+      <div class="table"><table>
+        <tr><th>Purpose</th><th>Main data</th><th>Basis</th></tr>
+        <tr><td>Providing the learning service: account, class placement, schedule, homework, tests, teacher grading and comments, progress reports, study notifications</td><td>identity, contact, account, enrolment, learning activity, work</td><td>your consent (“Providing the service”) and performance of the agreement between you and Weaver. Required to use the service.</td></tr>
+        <tr><td>AI-assisted grading and feedback (section 5)</td><td>essays, Speaking transcripts, answers, messages to Faye, attached images</td><td>separate consent (“AI grading and feedback”). Optional.</td></tr>
+        <tr><td>Recording Speaking answers and pronunciation scoring</td><td>recordings, transcripts</td><td>separate consent (“Voice recording”). Optional; without it, recorded Speaking practice and tests are unavailable.</td></tr>
+        <tr><td>Storing and processing data outside Vietnam (section 7)</td><td>all of the above</td><td>separate consent (“Transfer abroad”). Required, because Weaver has no servers in Vietnam.</td></tr>
+        <tr><td>Tuition at the centre, membership sales, accounting</td><td>financial, identity</td><td>performance of the purchase agreement and accounting and tax law</td></tr>
+        <tr><td>Security, preventing cheating and abuse, finding and fixing errors</td><td>technical, account, in-exam events</td><td>part of providing the service, and our legal duty to protect data</td></tr>
+        <tr><td>Measuring and improving the accuracy of our grading tools (internal)</td><td>work and grading results; names, emails and phone numbers <strong>are masked automatically</strong> before anything is sent to AI, but the masking is best-effort (a name you write or say in your answer may not all be caught); Speaking practice taken from accounts is used only when the learner consented to “AI grading and feedback”</td><td>separate consent (“AI grading and feedback”), optional and withdrawable at any time; for students under 16, given by a parent or guardian</td></tr>
+        <tr><td>Visit statistics with Google Analytics</td><td>pages viewed, device, analytics cookie</td><td>separate consent (analytics cookies, section 12). Optional.</td></tr>
+        <tr><td>News about courses, offers and events</td><td>name, email, Zalo</td><td>separate consent (“News”). Optional; unsubscribe at any time.</td></tr>
+        <tr><td>Publishing student stories (name, photo, score, quote) on public pages</td><td>only what you agree to publish</td><td>written consent for each publication; for students aged 7 to under 16, both the student and a parent must agree</td></tr>
+        <tr><td>Complying with lawful requests from competent authorities</td><td>the data requested</td><td>the law</td></tr>
+      </table></div>
+      <p>We do not use data for other purposes without telling you and, where the law requires, asking for your consent again.</p>
+
+      <h2 id="en-5">5. Artificial intelligence and automated grading</h2>
+      <p>When you consent to “AI grading and feedback”, Weaver uses <strong>Anthropic’s Claude models</strong> (processed in <strong>the USA and other countries where Anthropic processes data</strong>) to:</p>
       <ul>
-        <li>To create and manage your account, place you in classes and show your schedule and homework.</li>
-        <li>To grade your work, give feedback and track progress; your teachers can see your results.</li>
-        <li>To send study-related notifications (homework, schedule, results).</li>
-        <li>To process memberships and payments.</li>
-        <li>To detect errors, keep the service secure and improve it.</li>
+        <li>mark errors and classify sentence structures and vocabulary in essays, and suggest corrections;</li>
+        <li>grade and comment on Speaking answers <strong>as text</strong> (audio is never sent to Anthropic);</li>
+        <li>answer your questions in the Faye study assistant, based on the test, your answers and your results;</li>
+        <li>suggest meanings and examples for your flashcards, from the words and sentences you type, and use the sentence you are reading to pick the right sense when you look a word up;</li>
+        <li>help teachers grade placement tests and draft the advice in placement reports.</li>
       </ul>
-      <p>We <strong>do not sell</strong> personal data and do not use it for advertising.</p>
+      <p>The in-test dictionary and translate button send Anthropic <strong>only words or sentences from the test paper</strong>, never your work or your details, so they keep working if you decline “AI grading and feedback”.</p>
+      <p>Speaking also uses two voice services: <strong>Deepgram (USA)</strong> transcribes the recording, with a request that it not be used to improve Deepgram’s models; <strong>Microsoft Azure AI Speech (Singapore)</strong> scores pronunciation word by word.</p>
+      <p>The quick Speaking check on the public pages needs no account: the recording is transcribed (Deepgram) and the answer scored by AI (Anthropic) in memory only; <strong>Weaver does not keep</strong> the recording or the answer (the providers keep data under their own terms, as below). If you use your browser’s voice input button, the audio is processed by your browser’s provider (for example Google, in Chrome) under its own policy.</p>
+      <p><strong>What is sent:</strong> the content of your work, the task, your answers, scores, the messages you send and <strong>images you attach to your work</strong>. For the grading, feedback and study-assistant features above we <strong>do not attach your name, email or phone number</strong>; if you write personal information into your work, it travels with it, and any text visible in an image (such as a name written on the page) is sent as is. Under the providers’ commercial terms, data sent through their APIs is not used to train their models. <strong>Weaver does not keep</strong> data at the provider; Anthropic keeps API inputs and outputs for a limited period under its terms (up to 30 days), longer if its safety systems flag the content.</p>
+      <p><strong>AI-assisted scores are estimates</strong> for practice, not official IELTS scores. No decision with legal or similarly significant effect on you is made by a machine alone: class placement and placement-test results are decided by a teacher or academic staff. If you disagree with a result, message Weaver on Zalo or by email to have <strong>a teacher re-grade it</strong>.</p>
+      <p>If you decline or withdraw “AI grading and feedback”: you can still study and take tests; your essays and Speaking answers are not graded or commented on by AI, and the Faye assistant is off. Centre students are still graded by their class teacher.</p>
+      <p>Centre staff also use an internal AI assistant (the same provider, Anthropic) to look up operational information such as schedules and class lists. When staff ask it about a student or someone who enquired, it sends Anthropic that person’s <strong>name, contact details (including a parent’s phone number), classes and test results</strong>. This does not depend on “AI grading and feedback” (that choice covers the grading, feedback and study-assistant features above). Legal basis: performance of the agreement between you and Weaver and your consent (“Providing the service”), for the same purpose of running your classes as when staff look the information up themselves. Only authorised staff can use it.</p>
 
-      <h2>3. Service providers</h2>
-      <p>We rely on these providers, who process data only on our instructions:</p>
+      <h2 id="en-6">6. Who can see and receive your data</h2>
+      <h3>Within Weaver and the app</h3>
       <ul>
-        <li><strong>Google (Firebase, Google Cloud):</strong> sign-in, data storage, hosting, usage analytics.</li>
-        <li><strong>Microsoft Azure:</strong> pronunciation analysis of Speaking recordings.</li>
-        <li><strong>DeepSeek:</strong> assisted grading and feedback on writing and speaking (only the content of your work is sent — not your name or email).</li>
-        <li><strong>Algolia:</strong> search in the lesson library.</li>
-        <li><strong>Sentry:</strong> application error reporting.</li>
-        <li><strong>SePay:</strong> confirming bank transfers for memberships.</li>
-        <li><strong>Zalo:</strong> notifications, if you or the centre connected Zalo.</li>
+        <li><strong>You</strong> (and your parent, if you are under 16).</li>
+        <li><strong>Weaver teachers and staff</strong>, according to their role: teachers see your work and results to grade and guide you; academic, counselling and accounting staff see what their work needs.</li>
+        <li><strong>Classmates</strong> see each other’s names and profile photos in the class list.</li>
+        <li><strong>Other learners</strong> see your display name, profile photo and practice achievements on leaderboards. Profile photos are stored at addresses that need no sign-in, so they load quickly.</li>
+      </ul>
+      <h3>Service providers (processors)</h3>
+      <p>These providers process data only on Weaver’s instructions and under a data processing agreement with Weaver.</p>
+      <div class="table"><table>
+        <tr><th>Provider</th><th>What they do</th><th>Data</th><th>Where</th></tr>
+        <tr><td>Google LLC — Google Cloud, Firebase</td><td>sign-in, database, file storage, servers, backups, system logs, internal statistics (BigQuery, without names or contacts), push notifications (via Apple and browser push services), bot protection (reCAPTCHA), web fonts (Google Fonts receives your IP address when a page loads)</td><td>all data in section 3</td><td>Singapore (asia-southeast1); profile photos, exam problem-report screenshots, Speaking recordings made before October 2026 and the data exports you download (staged for at most 1 day) in the USA (us-east1); sign-in and content delivery are global</td></tr>
+        <tr><td>Google LLC — Google Analytics</td><td>visit statistics, only with your consent</td><td>pages viewed, device, analytics cookie</td><td>USA</td></tr>
+        <tr><td>Google LLC — YouTube</td><td>videos in dictation exercises, in privacy-enhanced mode (youtube-nocookie.com)</td><td>IP address and browser when you play a video</td><td>USA</td></tr>
+        <tr><td>Anthropic PBC</td><td>artificial intelligence (section 5)</td><td>work, Speaking transcripts, messages, images attached to work; for the staff assistant, the name, contacts (including a parent’s phone), classes and test results of students and enquirers</td><td>USA and other countries where Anthropic processes data</td></tr>
+        <tr><td>Deepgram, Inc.</td><td>speech-to-text</td><td>Speaking recordings</td><td>USA</td></tr>
+        <tr><td>Microsoft Corporation — Azure AI Speech</td><td>pronunciation scoring</td><td>audio segments and the matching text</td><td>Singapore</td></tr>
+        <tr><td>Microsoft Corporation — Microsoft Teams</td><td>online classes, attendance reports</td><td>the display name or email you join with, join and leave times</td><td>Southeast Asia</td></tr>
+        <tr><td>Resend, Inc.</td><td>sending email (account details, sign-in codes, consultation bookings, membership notices)</td><td>email address, name, email content</td><td>USA</td></tr>
+        <tr><td>Functional Software, Inc. — Sentry</td><td>app error reports; on-screen content is masked and IP addresses are not stored</td><td>error details, page path, device; a replay of your actions on the page (all text and images masked); feedback you send</td><td>USA</td></tr>
+        <tr><td>Algolia</td><td>search in the lesson library</td><td>search terms and IP address from your browser; teachers’ display names on shared flashcard sets</td><td>France (EU)</td></tr>
+        <tr><td>VNG Corporation — Zalo</td><td>internal messages to teachers and staff (may name a student and class); conversations when you message the centre on Zalo</td><td>name, class, message content</td><td>Vietnam</td></tr>
+        <tr><td>SePay</td><td>confirming bank transfers for memberships</td><td>amount, transfer description, time</td><td>Vietnam</td></tr>
+        <tr><td>Telegram (Telegram FZ-LLC)</td><td>operations alerts for Weaver’s technical team; mostly technical ids, some alerts may include a display name</td><td>account id, test id, error description</td><td>United Arab Emirates / global</td></tr>
+      </table></div>
+      <h3>Others</h3>
+      <ul>
+        <li>Competent state authorities, where the law requires.</li>
+        <li>Your bank and Weaver’s bank, when you make a transfer.</li>
+        <li>If Weaver merges, splits or transfers its business, data may pass to the successor; we will tell you in advance.</li>
+      </ul>
+      <p>We <strong>do not sell</strong> personal data and do not share it with others for advertising.</p>
+
+      <h2 id="en-7">7. Transfers outside Vietnam</h2>
+      <p>Weaver has no servers in Vietnam. Your data is stored mainly in <strong>Singapore</strong> and the <strong>USA</strong>, and the providers in section 6 process it in the countries shown there. When we transfer data abroad we:</p>
+      <ul>
+        <li>send only what each task needs (for example, the AI grading features get the content of your work, not your name; the staff assistant gets the details of the person asked about, as section 5 says);</li>
+        <li>choose providers with a data processing agreement and appropriate security;</li>
+        <li>prepare and keep up to date a cross-border transfer impact assessment and file it with the personal data protection authority of the Ministry of Public Security, as the law requires.</li>
+      </ul>
+      <p>You consent to these transfers through “Transfer abroad” when you start using the service.</p>
+
+      <h2 id="en-8">8. How long we keep data</h2>
+      <p>We keep data only as long as its purpose needs. After that it is deleted or irreversibly de-identified.</p>
+      <div class="table"><table>
+        <tr><th>Data</th><th>Kept for</th></tr>
+        <tr><td>Account, profile and learning records (work, scores, essays, Speaking transcripts, flashcards, streaks, Faye chats, notes)</td><td>while the account is active; deleted <strong>24 months</strong> after the later of your last course end and your last sign-in, or earlier when you ask</td></tr>
+        <tr><td>Original Speaking recordings (placement-test and mock-test recordings included)</td><td>90 days</td></tr>
+        <tr><td>Speaking test playback audio and pronunciation results</td><td>12 months</td></tr>
+        <tr><td>Consultation and placement details of people who did not enrol</td><td>12 months after the last contact</td></tr>
+        <tr><td>Placement tests taken without an account</td><td>12 months</td></tr>
+        <tr><td>Financial records (membership orders and payments)</td><td>10 years under accounting law, even after account deletion; only what accounting needs</td></tr>
+        <tr><td>Proof of your consent</td><td>while the account is active and 5 years after you withdraw consent or delete the account</td></tr>
+        <tr><td>Deletion record (account id, role, deletion date, who deleted it — nothing else)</td><td>5 years</td></tr>
+        <tr><td>Feedback and support requests</td><td>24 months</td></tr>
+        <tr><td>Exam problem reports (screenshots, browser logs)</td><td>90 days</td></tr>
+        <tr><td>Data exports you download</td><td>1 day (staged in the USA)</td></tr>
+        <tr><td>Data sent to AI providers</td><td>Weaver keeps none at the provider; Anthropic keeps it under its terms (section 5)</td></tr>
+        <tr><td>Notification queues and delivery logs</td><td>30 days</td></tr>
+        <tr><td>Raw online-class attendance reports</td><td>90 days (lesson attendance stays with the class record)</td></tr>
+        <tr><td>Lesson edit history</td><td>12 months</td></tr>
+        <tr><td>Pre-filled form links</td><td>30 days</td></tr>
+        <tr><td>System logs</td><td>30 days</td></tr>
+        <tr><td>Internal statistics (no names, contacts or dates of birth)</td><td>24 months</td></tr>
+        <tr><td>Database backups</td><td>up to 30 days; deleted data leaves the backups as they expire</td></tr>
+        <tr><td>App error reports at Sentry</td><td>up to 30 days</td></tr>
+      </table></div>
+
+      <h2 id="en-9">9. Your rights and how to use them</h2>
+      <p>You have the right to:</p>
+      <ul>
+        <li><strong>be informed</strong> about the processing of your data (this notice);</li>
+        <li><strong>consent or refuse</strong>, and <strong>withdraw consent</strong> at any time. Withdrawal does not affect processing that happened before it;</li>
+        <li><strong>view and correct</strong> your data, or ask us to correct it;</li>
+        <li><strong>receive a copy</strong> of your data in a machine-readable format;</li>
+        <li>ask us to <strong>delete</strong> your data, <strong>restrict</strong> processing, or <strong>object</strong> to processing;</li>
+        <li>ask us to apply measures to protect your data;</li>
+        <li><strong>complain, report and sue</strong>, and claim compensation, as the law provides.</li>
+      </ul>
+      <p>You also have duties: to protect your own personal data; to respect other people’s personal data (for example, not putting a classmate’s details into your work or messages without their consent); to give complete and accurate data when you register and when you consent; and to comply with personal data protection law.</p>
+      <h3>How</h3>
+      <ul>
+        <li><strong>Yourself, in the learning portal</strong> (the Profile page): edit your details, download your data, review and change your consents, request account deletion.</li>
+        <li><strong>Email</strong> <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a> or Zalo 0879 570 424, or in person at the centre. Please state your request and your account email. We may verify your identity first, to protect your data.</li>
+        <li>You can also remove Weaver’s access to your Google account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+      </ul>
+      <h3>Response times</h3>
+      <p>We acknowledge a request within <strong>2 working days</strong> and complete it within:</p>
+      <div class="table"><table>
+        <tr><th>Request</th><th>Completed within</th></tr>
+        <tr><td>View, correct, receive a copy</td><td>10 days (15 days if a provider must act)</td></tr>
+        <tr><td>Withdraw consent, restrict, object</td><td>15 days (20 days if a provider must act)</td></tr>
+        <tr><td>Delete</td><td>20 days (30 days if a provider must act)</td></tr>
+      </table></div>
+      <p>If we need more time we tell you why, and may extend once as the law allows. Exercising your rights is free.</p>
+      <h3>Limits of deletion</h3>
+      <ul>
+        <li>Financial records are kept for 10 years under accounting law; everything else on them is removed.</li>
+        <li>Attendance and comments recorded in lessons that already took place may stay with the class record and teacher pay records, to the extent needed.</li>
+        <li>Data in backups disappears as the backups expire (at most 30 days).</li>
+        <li>We ask providers to delete what they still hold, under our agreements with them.</li>
+      </ul>
+      <p>If you believe your rights have been infringed you can complain to Weaver or to the personal data protection authority of the <strong>Ministry of Public Security</strong> (Department of Cyber Security and High-Tech Crime Prevention), or bring a claim before a competent court.</p>
+
+      <h2 id="en-10">10. Children and minors</h2>
+      <ul>
+        <li>For students <strong>under 16</strong>, a parent or legal guardian reads this notice, consents on the student’s behalf and exercises the rights in section 9 for them. We record that consent and may contact the parent to confirm it.</li>
+        <li>If we learn that an account of someone under 16 has no parental consent, we stop processing beyond what is needed to contact the parent, and delete the data if consent is not given.</li>
+        <li>We do not publish the photo, results or private information of a student aged 7 to under 16 without the consent of <strong>both the student and a parent</strong>.</li>
+        <li>When a parent withdraws consent, we stop processing the student’s data unless the law provides otherwise.</li>
       </ul>
 
-      <h2>4. Storage and security</h2>
-      <p>Data is stored on Google Cloud infrastructure, sent over encrypted connections (HTTPS), and accessible only to authorised people (you, your assigned teachers, centre staff). We keep data while you use the service and delete or anonymise it when you ask us to delete your account, unless the law requires us to keep it (e.g. payment records).</p>
+      <h2 id="en-11">11. How we protect data</h2>
+      <ul>
+        <li>Every connection to the service is encrypted (HTTPS with HSTS); data stored on Google Cloud is encrypted at rest.</li>
+        <li>Access is granted by role through database security rules; anything not explicitly allowed is denied. Learning results are written only by our servers, never directly from the browser.</li>
+        <li>Sign-in is with Google, a one-time code sent by email, or email and password; codes and passwords are stored only as hashes, and codes expire quickly. Weaver never stores your Google password.</li>
+        <li>Service secrets are kept in Google Secret Manager, not in source code.</li>
+        <li>Database access is audit-logged; system logs carry no names, emails or work content and are deleted after 30 days.</li>
+        <li>The learning portal’s storage for Speaking recordings blocks all public access. Recordings from placement tests taken without an account are kept in a separate store and open only through a link carrying a secret token issued for that test.</li>
+        <li>Public forms are protected against bots (reCAPTCHA).</li>
+        <li>App error reports mask on-screen content and do not store IP addresses.</li>
+        <li>The database is backed up automatically (point-in-time recovery for 7 days, weekly backups kept 30 days), with deletion protection on.</li>
+      </ul>
 
-      <h2>5. Your rights</h2>
-      <p>Under Vietnam’s Decree 13/2023/ND-CP on personal data protection you may ask to access, correct or delete your data, withdraw consent, or object to processing. Email us at the address below and we will respond within the legal time limit. You can also revoke Weaver’s access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+      <h2 id="en-12">12. Cookies and browser storage</h2>
+      <div class="table"><table>
+        <tr><th>Kind</th><th>Used for</th><th>Consent needed?</th></tr>
+        <tr><td>Necessary</td><td>keeping you signed in, display preferences, keeping what you typed into a form and unfinished work on your device (so a reload does not lose it), bot protection</td><td>no — the service cannot work without them</td></tr>
+        <tr><td>Analytics</td><td>Google Analytics measures visits to improve the app</td><td>yes — on only when you agree; turn it off at any time</td></tr>
+        <tr><td>Embedded content</td><td>YouTube videos in privacy-enhanced mode, which set no tracking cookies before you play</td><td>no</td></tr>
+      </table></div>
+      <p>We use no advertising cookies.</p>
 
-      <h2>6. Children</h2>
-      <p>Accounts for students under 16 are created with the consent of a parent or guardian at enrolment. Parents may contact us to exercise the rights in section 5 on their child’s behalf.</p>
+      <h2 id="en-13">13. If a data incident happens</h2>
+      <p>If we discover a breach of personal data protection we will contain it at once, notify the personal data protection authority of the Ministry of Public Security <strong>within 72 hours</strong> of discovering it, and tell you when it may affect your rights or interests, with guidance on what you can do. We keep a record of each incident and how it was handled.</p>
 
-      <h2>7. Changes</h2>
-      <p>When this policy changes we update the date above and, for significant changes, notify you in the app.</p>
+      <h2 id="en-14">14. Changes and version history</h2>
+      <p>Every version carries a version id and an effective date at the top. For significant changes (a new purpose, a new provider, a new storage location) we notify you in the app before they apply and, where a change needs new consent, we ask you again.</p>
+      <div class="table"><table>
+        <tr><th>Version</th><th>Change</th></tr>
+        <tr><td>2026-12-06 (effective 8 December 2026)</td><td>Rewritten under the 2025 Personal Data Protection Law and Decree 356/2025/ND-CP: controller identity, sensitive data, basis and consent per purpose, the full provider list with countries, transfers abroad, retention periods, how to exercise rights and response times, children, security measures, cookies, incident handling. AI processing moves to Anthropic. Citizen ID numbers are no longer collected.</td></tr>
+        <tr><td>26 November 2026</td><td>First privacy policy.</td></tr>
+      </table></div>
 
-      <h2>8. Contact</h2>
-      <p>Weaver English — email: <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a> · website: <a href="https://weaver.edu.vn">weaver.edu.vn</a></p>
+      <h2 id="en-15">15. Contact</h2>
+      <p>CÔNG TY TNHH WEAVER ENGLISH (Weaver English) · Tax code 0317563812 · Registered office: 157/30 Nguyen Gia Tri, Thanh My Tay Ward, Ho Chi Minh City, Vietnam<br />
+      Centre: 157/30 Nguyen Gia Tri, Thanh My Tay Ward, Ho Chi Minh City<br />
+      Email: <a href="mailto:admin@weaver.edu.vn">admin@weaver.edu.vn</a> · Zalo: 0879 570 424 · Website: <a href="https://weaver.edu.vn">weaver.edu.vn</a></p>
     </section>
   </main>
 
-  <footer class="wrap">© 2026 Weaver English</footer>
+  <footer class="wrap">© 2026 Weaver English · <a href="/privacy.html">Chính sách bảo vệ dữ liệu cá nhân</a> · <a href="/terms.html">Điều khoản sử dụng</a></footer>
 </body>
 </html>
