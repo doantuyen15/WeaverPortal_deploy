@@ -1,0 +1,1 @@
+async function t(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Ho_Chi_Minh"}))}function r(e){if(!e)return null;const n=new Date(e);return n.setHours(0,0,0,0),n.getTime()}export{t as g,r as n};

@@ -1,0 +1,1 @@
+import{e as a}from"./vendor-CdUoOinz.js";import{S as r}from"./SkillGlyph-CiPxxEdJ.js";const o=new Map;function l(n){const e=String(n||"").toLowerCase();if(!o.has(e)){const t=s=>a.createElement(r,{category:e,...s});t.displayName=`SkillIcon(${e||"unknown"})`,o.set(e,t)}return o.get(e)}export{l as s};

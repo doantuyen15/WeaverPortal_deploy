@@ -1,0 +1,1 @@
+const e="anon~",s="public-local-viewer";function o(t){return typeof t=="string"&&t.startsWith(e)}function c(t,n){return`${e}${t}~${n}`}function r(t){if(!o(t))return null;const n=t.slice(e.length),l=n.lastIndexOf("~");return l>0?n.slice(0,l):null}export{s as L,r as e,o as i,c as l};
