@@ -32,86 +32,142 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Google+Sans+Flex:opsz,wght@6..144,100..1000&family=Bitter:ital,wght@0,100..900;1,100..900&family=Great+Vibes&family=Patrick+Hand&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <!-- Preload brand mark and crest font during splash screen -->
-  <link rel="preload" as="image" href="/brand/weaver-mark.png" fetchpriority="high" />
+  <!-- Preload crest font during splash screen -->
   <link rel="preload" as="font" type="font/ttf" href="/fonts/Manrope-Variable.ttf" crossorigin />
-  <script type="module" crossorigin src="/assets/landing/index-Ba_Rs4tL.js"></script>
+  <script type="module" crossorigin src="/assets/landing/index-CTPBF6QD.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/landing/vendor-B6KlnNQi.js">
-  <link rel="modulepreload" crossorigin href="/assets/landing/framer-XpaN44a7.js">
-  <link rel="modulepreload" crossorigin href="/assets/landing/ui-BkBfTaBI.js">
-  <link rel="stylesheet" crossorigin href="/assets/landing/index-DZDVU1LO.css">
+  <link rel="modulepreload" crossorigin href="/assets/landing/framer-B3zL3MxL.js">
+  <link rel="modulepreload" crossorigin href="/assets/landing/ui-Ckp6gk1J.js">
+  <link rel="stylesheet" crossorigin href="/assets/landing/index-GSc8dBf5.css">
 </head>
 
 <body>
-  <div id="root">
-    <!-- Preloader splash screen before JS/React mounts -->
-    <style>
-      .weaver-preloader {
-        position: fixed;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background-color: #FFFFFF;
-        z-index: 9999;
-      }
-      .weaver-preloader-logo {
-        display: block;
-        width: clamp(168px, 24vw, 240px);
-        height: auto;
-        aspect-ratio: 2500 / 1150;
-        object-fit: contain;
-        margin-bottom: clamp(22px, 3vh, 30px);
-        animation: weaver-pulse 1.8s ease-in-out infinite;
+  <div id="root"></div>
+  <!-- Persistent boot splash outside #root so React mount/Suspense never resets logo or bar -->
+  <style>
+    html {
+      overflow-y: scroll;
+    }
+    .weaver-preloader {
+      position: fixed;
+      inset: 0;
+      background-color: #FFFFFF;
+      z-index: 9999;
+      pointer-events: auto;
+    }
+    .weaver-preloader-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+    }
+    .weaver-preloader-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: block;
+      width: clamp(168px, 22vw, 220px);
+      height: auto;
+      aspect-ratio: 1960 / 996;
+      overflow: visible;
+    }
+    .weaver-preloader-track {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + clamp(168px, 22vw, 220px) * 996 / 3920 + clamp(24px, 3vh, 32px));
+      transform: translate3d(-50%, 0, 0) scaleX(1);
+      transform-origin: 50% 50%;
+      width: clamp(148px, 18vw, 196px);
+      height: 3px;
+      background-color: rgba(13, 24, 41, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1), transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .weaver-preloader.is-bar-done .weaver-preloader-track {
+      opacity: 0;
+      transform: translate3d(-50%, 0, 0) scaleX(0.84);
+    }
+    .weaver-preloader-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background-color: #F47735;
+      border-radius: 99px;
+      width: 50%;
+      animation: weaver-bar-move 1.4s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+    }
+    @keyframes weaver-bar-move {
+      0% { left: -50%; width: 30%; }
+      50% { width: 60%; }
+      100% { left: 120%; width: 30%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .weaver-preloader-bar {
+        animation: none;
+        left: 25%;
       }
       .weaver-preloader-track {
-        width: clamp(150px, 20vw, 200px);
-        height: 3px;
-        background-color: rgba(13, 24, 41, 0.08);
-        border-radius: 99px;
-        position: relative;
-        overflow: hidden;
+        transition: none;
       }
-      .weaver-preloader-bar {
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        background-color: #F47735;
-        border-radius: 99px;
-        width: 50%;
-        animation: weaver-bar-move 1.4s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
-      }
-      @keyframes weaver-pulse {
-        0% { transform: scale(0.97); opacity: 0.82; }
-        50% { transform: scale(1.03); opacity: 1; }
-        100% { transform: scale(0.97); opacity: 0.82; }
-      }
-      @keyframes weaver-bar-move {
-        0% { left: -50%; width: 30%; }
-        50% { width: 60%; }
-        100% { left: 120%; width: 30%; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .weaver-preloader-logo,
-        .weaver-preloader-bar {
-          animation: none;
-        }
-        .weaver-preloader-bar {
-          left: 25%;
-        }
-      }
-    </style>
-    <div class="weaver-preloader">
-      <img
+    }
+  </style>
+  <div id="weaver-boot-splash" class="weaver-preloader">
+    <div class="weaver-preloader-stage">
+      <svg
         class="weaver-preloader-logo"
-        src="/brand/weaver-mark.png"
-        alt="Weaver English Logo"
-        width="2500"
-        height="1150"
-      />
-      <div class="weaver-preloader-track">
+        viewBox="0 28 1960 996"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="Weaver English Logo"
+      >
+        <defs>
+          <clipPath id="we-pre-ct">
+            <polygon points="-60,34 1952,34 1864.448,170 1450,1070 -60,1070" />
+          </clipPath>
+          <clipPath id="we-pre-cm">
+            <polygon points="-60,34 1500,34 1904,436 1816.448,568 1500,1070 -60,1070" />
+          </clipPath>
+          <mask id="we-pre-wm">
+            <rect x="-80" y="-80" width="2140" height="1180" fill="white" />
+            <path
+              d="M 480 162 L 920 806"
+              stroke="black"
+              stroke-width="186"
+              stroke-linecap="butt"
+              fill="none"
+            />
+          </mask>
+        </defs>
+        <g clip-path="url(#we-pre-ct)" mask="url(#we-pre-wm)">
+          <path
+            d="M 32 -40 L 678 906 L 1164 196 Q 1230 98 1352 98 L 1970 98"
+            stroke="#F47735"
+            stroke-width="128"
+            stroke-linejoin="miter"
+            stroke-miterlimit="6"
+            fill="none"
+          />
+        </g>
+        <g clip-path="url(#we-pre-cm)">
+          <path
+            d="M 342 -40 L 988 906 L 1200 598 Q 1266 502 1386 502 L 1930 502"
+            stroke="#F47735"
+            stroke-width="128"
+            stroke-linejoin="miter"
+            stroke-miterlimit="6"
+            fill="none"
+          />
+        </g>
+        <polygon points="1229.776,844 1339.776,844 1252.224,972 1142.224,972" fill="#F47735" />
+        <polygon points="1407.776,844 1863.776,844 1776.224,972 1320.224,972" fill="#F47735" />
+      </svg>
+      <div class="weaver-preloader-track" aria-hidden="true">
         <div class="weaver-preloader-bar"></div>
       </div>
     </div>
