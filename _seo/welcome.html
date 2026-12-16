@@ -15,6 +15,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sàn luyện IELTS Weaver — Gói Lụa &amp; bảng giá</title>
   <meta name="description" content="Luyện IELTS đủ 4 kỹ năng: Speaking thi thử 3 phần, Writing chấm theo tiêu chí, đề Listening &amp; Reading full-length, flashcard từ vựng. Dùng thử miễn phí, xem bảng giá Gói Lụa." />
+  <!-- Every app route is noindex from the first byte, for everyone: the guest app (a signed-out
+       visitor, Googlebot included) never ran the centre tree's useRouteMeta, so /library?… was
+       indexable (seo-02, 2026-12-16). The indexable pages never ship it: src/seo/publicPages.js
+       #renderPageHtml drops it from the _seo copies (/welcome, /booking), useRouteMeta removes it
+       on a client-side visit to one, and '/' and /ielts are their own files. -->
   <!-- Link previews (Zalo, Messenger, Slack…). Crawlers don't run JS, so these must be
        static and the image URL absolute. Icons are generated from
        src/assets/weaver-logo-brand.png (the WeaverMark asset); og-image.png is the
@@ -100,17 +105,18 @@
   <script src="https://apis.google.com/js/api.js" async defer></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <!-- Google's site name + logo for this host (WebSite + Organization). Data, not script:
-       the CSP does not apply to application/ld+json. Indexable pages: src/seo/publicPages.js. -->
+       the CSP does not apply to application/ld+json. Indexable pages: src/seo/publicPages.js.
+       sameAs = src/seo/publicPages.js#SITE_SAME_AS (test/public-registry.test.js pins the copy). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebSite", "name": "Weaver English", "alternateName": ["Weaver", "Weaver Portal"], "url": "https://weaver.edu.vn/" },
-      { "@type": "Organization", "name": "Weaver English", "url": "https://weaver.edu.vn/", "logo": "https://weaver.edu.vn/icon-512.png" }
+      { "@type": "Organization", "name": "Weaver English", "url": "https://weaver.edu.vn/", "logo": "https://weaver.edu.vn/icon-512.png", "sameAs": ["https://www.facebook.com/weaverenglish2023"] }
     ]
   }
   </script>
-  <script type="module" crossorigin src="/assets/main-DKLU69Mt.js"></script>
+  <script type="module" crossorigin src="/assets/main-BV6G1ZOI.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-DTIOPXt-.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-CdUoOinz.js">
   <link rel="modulepreload" crossorigin href="/assets/firebase-auth-Cf-aRpbg.js">
@@ -118,42 +124,41 @@
   <link rel="modulepreload" crossorigin href="/assets/recaptcha-Cz4Vbfg6.js">
   <link rel="modulepreload" crossorigin href="/assets/env-Cq9Ec5fZ.js">
   <link rel="modulepreload" crossorigin href="/assets/errorboundary-4X6nmzQD.js">
-  <link rel="modulepreload" crossorigin href="/assets/paths-DaArg6sE.js">
-  <link rel="modulepreload" crossorigin href="/assets/AppCrashFallback-hyJGsmRG.js">
-  <link rel="modulepreload" crossorigin href="/assets/index-COlzTl6P.js">
+  <link rel="modulepreload" crossorigin href="/assets/paths-BSFqxKZk.js">
+  <link rel="modulepreload" crossorigin href="/assets/AppCrashFallback-CdZfjZri.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-CzUbo992.js">
   <link rel="modulepreload" crossorigin href="/assets/WeaverMark-nTwkGtx6.js">
   <link rel="modulepreload" crossorigin href="/assets/ui-DMxKRR16.js">
-  <link rel="modulepreload" crossorigin href="/assets/zIndex-DRJ0ZTay.js">
-  <link rel="modulepreload" crossorigin href="/assets/ConfirmModal-317eiGcd.js">
+  <link rel="modulepreload" crossorigin href="/assets/zIndex-CYaDqB34.js">
+  <link rel="modulepreload" crossorigin href="/assets/ConfirmModal-B1daXfy6.js">
   <link rel="modulepreload" crossorigin href="/assets/SkillGlyph-CiPxxEdJ.js">
-  <link rel="modulepreload" crossorigin href="/assets/scoreClassify-CCTzyGPX.js">
+  <link rel="modulepreload" crossorigin href="/assets/scoreClassify-BAuqhTIu.js">
   <link rel="modulepreload" crossorigin href="/assets/resolveGoalBand-BabSKh5a.js">
   <link rel="modulepreload" crossorigin href="/assets/time-BW6bfKnp.js">
-  <link rel="modulepreload" crossorigin href="/assets/gradingCore-IkfDERJ3.js">
-  <link rel="modulepreload" crossorigin href="/assets/debriefAssembly-CB4YZigp.js">
-  <link rel="modulepreload" crossorigin href="/assets/deckSync-EGwXB9aG.js">
+  <link rel="modulepreload" crossorigin href="/assets/debriefAssembly-CGMln6pQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/deckSync-DrZ7W4zw.js">
   <link rel="modulepreload" crossorigin href="/assets/markdownPlugins-Bz7ebaiN.js">
-  <link rel="modulepreload" crossorigin href="/assets/usePrivateMedia-0fxLaPS_.js">
-  <link rel="modulepreload" crossorigin href="/assets/localAttemptId-D8Mbj-WG.js">
+  <link rel="modulepreload" crossorigin href="/assets/usePrivateMedia-BMHtUyFi.js">
+  <link rel="modulepreload" crossorigin href="/assets/guestCarry-D9qummQ5.js">
   <link rel="modulepreload" crossorigin href="/assets/consentUiCopy-CPufCsMU.js">
-  <link rel="modulepreload" crossorigin href="/assets/ConsentGrant-Bl0Eyi1n.js">
+  <link rel="modulepreload" crossorigin href="/assets/ConsentGrant-BiZDd3HO.js">
   <link rel="modulepreload" crossorigin href="/assets/vocabSetTopics-CzzhcTGr.js">
-  <link rel="modulepreload" crossorigin href="/assets/RecommendedSection-beMWgbzX.js">
-  <link rel="modulepreload" crossorigin href="/assets/useScenarioAttempts-BN_K45Gy.js">
-  <link rel="modulepreload" crossorigin href="/assets/TagCoverage-BssdLX8t.js">
-  <link rel="modulepreload" crossorigin href="/assets/FirstRunTour-B9BW5LTj.js">
-  <link rel="modulepreload" crossorigin href="/assets/debriefTourHold-BCSf67_p.js">
+  <link rel="modulepreload" crossorigin href="/assets/RecommendedSection-BuzfIGbx.js">
+  <link rel="modulepreload" crossorigin href="/assets/useScenarioAttempts-K_rLwq41.js">
+  <link rel="modulepreload" crossorigin href="/assets/TagCoverage-DkWCOgOG.js">
+  <link rel="modulepreload" crossorigin href="/assets/FirstRunTour-CLr5qHC5.js">
+  <link rel="modulepreload" crossorigin href="/assets/debriefTourHold-DpAvxsJW.js">
   <link rel="modulepreload" crossorigin href="/assets/speakFallback-DNRY9ZpX.js">
   <link rel="modulepreload" crossorigin href="/assets/skillIcon-B79I54g1.js">
   <link rel="modulepreload" crossorigin href="/assets/relicVisuals-DeEQMf_W.js">
   <link rel="modulepreload" crossorigin href="/assets/audioKey-CmURV0t_.js">
-  <link rel="modulepreload" crossorigin href="/assets/FlipCard-Bnacvj76.js">
+  <link rel="modulepreload" crossorigin href="/assets/FlipCard-Cdq8dOEx.js">
   <link rel="modulepreload" crossorigin href="/assets/scaffoldIndex-BnvctBRJ.js">
-  <link rel="modulepreload" crossorigin href="/assets/membershipApi-CujQFadO.js">
+  <link rel="modulepreload" crossorigin href="/assets/membershipApi-C2ETCnGu.js">
   <link rel="modulepreload" crossorigin href="/assets/index-CUN7-j6D.js">
   <link rel="modulepreload" crossorigin href="/assets/charts-uCSLVhf8.js">
-  <link rel="modulepreload" crossorigin href="/assets/PhoneShowcase-Cci4x4rp.js">
-  <link rel="stylesheet" crossorigin href="/assets/AppCrashFallback-C1q5ML3Y.css">
+  <link rel="modulepreload" crossorigin href="/assets/PhoneShowcase-M7vmgGSJ.js">
+  <link rel="stylesheet" crossorigin href="/assets/AppCrashFallback-BJ3i_pyK.css">
   <link rel="stylesheet" crossorigin href="/assets/ConsentGrant-Csj408hs.css">
   <link rel="stylesheet" crossorigin href="/assets/main-BxJ_zvWe.css">
   <link rel="canonical" href="https://weaver.edu.vn/welcome" />

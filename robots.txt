@@ -1,6 +1,7 @@
 # Indexable pages: /welcome and /booking (src/seo/publicPages.js) and the prerendered /ielts pages
 # (src/public/registry.js, with a static robots meta). The /ielts tool routes and /ielts-data/** carry
-# an X-Robots-Tag: noindex header (firebase.json); the app's other routes a runtime noindex.
+# an X-Robots-Tag: noindex header (firebase.json); every other route gets app.html, which carries a
+# static robots noindex (index.html) that only the /welcome and /booking copies drop.
 # Nothing is Disallowed: a blocked URL cannot be crawled, so Google would never see its noindex.
 User-agent: *
 Allow: /
