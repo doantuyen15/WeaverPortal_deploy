@@ -1,0 +1,1 @@
+import{g as s,p as t,r as n,c as r,s as o,d as u,f as c}from"./firebase-CH562Vbx.js";import"./firebase-config-BjL3sbpx.js";async function f(a){const e=t(n(r,"leads"));await o(e,{...a,createdAt:c()})}const m=()=>!!s.currentUser;async function d(){await u(s)}export{m as hasGuestUser,f as pushLead,d as signInGuest};
